@@ -1,0 +1,30 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install validation CLIs
+        run: npm install --global @anthropic-ai/claude-code@2.1.206 @fission-ai/openspec@1.3.1
+
+      - name: Validate plugin
+        run: claude plugin validate --strict .claude-plugin/plugin.json
+
+      - name: Validate OpenSpec
+        run: openspec validate --all --strict --no-interactive

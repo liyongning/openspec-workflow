@@ -1,0 +1,20 @@
+{
+  "name": "openspec-workflow",
+  "version": "1.0.0",
+  "description": "OpenSpec workflow orchestration with state gates, design artifacts, delegated apply, and plugin-local judge agents.",
+  "author": {
+    "name": "liyongning",
+    "url": "https://github.com/liyongning"
+  },
+  "homepage": "https://github.com/liyongning/openspec-workflow#readme",
+  "repository": "https://github.com/liyongning/openspec-workflow",
+  "license": "MIT",
+  "keywords": [
+    "openspec",
+    "spec-driven-development",
+    "spec-coding",
+    "workflow",
+    "state-gates",
+    "superpowers"
+  ]
+}

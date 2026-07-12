@@ -1,0 +1,21 @@
+{
+  "phase": "archived",
+  "change_name": "upgrade-openspec-workflow-state-gates",
+  "archived_as": "2026-07-09-upgrade-openspec-workflow-state-gates",
+  "scale": "large",
+  "type": "workflow",
+  "started_at": "2026-07-09T00:00:00Z",
+  "completed_phases": ["explore", "propose", "apply", "review", "verify", "sync", "archive"],
+  "current_phase_started": "2026-07-09T00:00:00Z",
+  "apply_readiness": "pass",
+  "implementation_review": "pass",
+  "verification": "pass",
+  "sync": "pass",
+  "archive": "pass",
+  "archive_mode": "skip-specs",
+  "workflow_authority": "/Users/liyongning/.claude/skills/openspec-workflow",
+  "modification_target": "/Users/liyongning/Projects/studyspace/ai-develop-process/.claude/plugins/openspec-workflow",
+  "legacy_project_skill": "/Users/liyongning/Projects/studyspace/ai-develop-process/.claude/skills/openspec-workflow",
+  "target_plugin_name": "openspec-workflow",
+  "primary_skill_name": "change"
+}
