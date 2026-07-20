@@ -1,0 +1,36 @@
+{
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "result": "PASS",
+      "tests": 52
+    },
+    {
+      "command": "python3 scripts/validate_workflow_contracts.py",
+      "result": "PASS after clearing stale downstream verdict refs and refreshing the APPLY reference"
+    },
+    {
+      "command": "claude plugin validate --strict .claude-plugin/plugin.json",
+      "result": "PASS"
+    },
+    {
+      "command": "openspec validate stabilize-workflow-control-and-composition --strict --no-interactive",
+      "result": "PASS"
+    },
+    {
+      "command": "openspec validate --all --strict --no-interactive",
+      "items": 2,
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -m py_compile scripts/validate_workflow_contracts.py",
+      "result": "PASS"
+    }
+  ],
+  "notes": "Focused archive-closure remediation allows zero active changes while preserving per-active-change status validation; Task 6 remains SYNC-owned.",
+  "phase": "apply-remediation"
+}

@@ -61,16 +61,26 @@ flowchart TB
 
 **这张图不展开：** 每个 State Gate 的详细检查项和具体命令参数。
 
+## 当前稳定治理模型
+
+- **职责分离**：Outer Owner/Host 拥有用户决策和 outcome contract；Producer/Worker 生产结果；Critic 只提出候选 finding；Bridge 只冻结、收集和路由；Judge 独占语义归并与 verdict；Committer 只做最小状态写入。
+- **Review Transaction**：多 Critic 必须审查同一冻结 revision；完整 terminal round 到齐后才允许单一 Judge 裁决；修改后的旧 verdict 进入 `STALE`。
+- **Scope closure**：finding 必须区分当前契约违反、内部不一致、非阻塞改进、scope change 与无效/重复/陈旧；Reviewer 建议不能自动进入正式 scope。
+- **Workflow Composition**：OpenSpec 拥有 lifecycle、scope、acceptance、正式 artifact 和 outer Gate；Superpowers/Worker/domain loop 只拥有阶段内方法和内部步骤，并返回一个 structured result/evidence package。
+- **State authority**：Gate verdict、lifecycle、task contract/status、evidence 和 runtime liveness 使用 concern-scoped authority；verdict 绑定 canonical dependency manifest 和 `workflow-record`。
+- **Closure first**：Sync、artifact consolidation、diagram preservation 和 archive structure 优先机械验证；只有真实语义歧义才升级独立 Judge。
+
 ## 资产索引
 
 | 资产 | 作用 |
 |---|---|
 | `business-design.md` | 用户问题、价值、角色、核心能力、范围与非目标 |
-| `technical-design.md` | 当前包结构、运行边界、控制流、State Gates 与角色协作 |
-| `evolution.md` | 早期 bridge、2026-07-09 v2、2026-07-11 独立仓库拆分及未来方向 |
-| `team-conventions.md` | OpenSpec 权威、中文偏好、入口、只读规则、验证与版本约定 |
+| `technical-design.md` | 当前包结构、Review Transaction、Workflow Composition、State Gates、manifest/state authority 与角色协作 |
+| `evolution.md` | 早期 bridge、2026-07-09 v2、2026-07-11 独立仓库拆分、2026-07-20 控制面稳定化及未来方向 |
+| `team-conventions.md` | OpenSpec 权威、中文偏好、入口、角色权限、Review/Checkoff、验证与版本约定 |
 | `../specs/openspec-workflow-governance/spec.md` | 当前稳定 workflow governance 行为契约 |
 | `../changes/archive/2026-07-09-upgrade-openspec-workflow-state-gates/` | v2 state-gates 升级的历史设计与验证证据 |
+| `../changes/archive/2026-07-20-stabilize-workflow-control-and-composition/` | 冻结 Review、scope closure、workflow composition 与状态权威的历史设计和验证证据 |
 
 ## 维护规则
 

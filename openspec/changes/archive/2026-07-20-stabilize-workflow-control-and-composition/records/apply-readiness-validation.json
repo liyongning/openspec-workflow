@@ -1,0 +1,11 @@
+{
+  "evidence": [
+    "openspec validate stabilize-workflow-control-and-composition --strict: PASS",
+    "openspec validate --all --strict: PASS",
+    "Diagram Decision and Sync Impact present",
+    "Round 5 independent reviewer agreement recorded in apply-readiness.md"
+  ],
+  "gate": "apply-readiness",
+  "migration": "Canonical machine manifest added without changing scope/task contract semantics.",
+  "scope_revision": "sha256:5951c3c2a63dc260cb77b489c5ae615d81858ce231ddb51b42d2a72ed1a2da8d"
+}

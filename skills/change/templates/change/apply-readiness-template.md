@@ -1,88 +1,73 @@
 # Apply Readiness: <change-name>
 
-## Current Verdict
+## Frozen review input
 
-Verdict: BLOCKED
+- Review mode: independent | multi_critic
+- Dependency manifest digest: `sha256:<digest>`
+- Scope authority: `<user or explicit delegate>`
 
-Reason: <why APPLY is not yet allowed, or why PASS is allowed>
+### independent
 
-## Authority
+- Round ID: `N/A`
+- Expected Critic set: `N/A`
+- Critic terminal results/provenance: `N/A`
+- Coverage decision: `N/A`
+- Frozen snapshot inspected directly: `<paths/revisions>`
 
-Workflow authority:
+### multi_critic
 
-```text
-<path or rule>
-```
+Canonical Critic terminal status enum: `completed | failed | timed_out | excluded | blocked_input`.
 
-Modification target:
+- Round ID: `<id>`
+- Expected frozen Critic set: `<list>`
+- Coverage decision: sufficient | insufficient — `<reason>`
 
-```text
-<path>
-```
+## Gate dependencies
 
-## Reviewed Artifacts
+- proposal scope/non-goals
+- design
+- delta spec normative acceptance
+- plan
+- task contract revision
+- validation/diagram evidence
 
-- `proposal.md`
-- `design.md`
-- `plan.md`
-- `tasks.md`
-- `acceptance-matrix.md`
-- `specs/*/spec.md`
+This file is Gate output, not a PASS prerequisite input.
 
-## Apply Readiness Checklist
+## Multi-Critic terminal summary
 
-| Check | Required state before APPLY | Status |
-|---|---|---|
-| Goal clear | proposal states goal | PASS/FAIL/BLOCKED |
-| Scope clear | scope and non-goals clear | PASS/FAIL/BLOCKED |
-| Design clear | `design.md` complete | PASS/FAIL/BLOCKED |
-| Acceptance clear | acceptance criteria measurable | PASS/FAIL/BLOCKED |
-| Plan executable | implementation plan actionable | PASS/FAIL/BLOCKED |
-| Tasks verifiable | tasks have checkable evidence | PASS/FAIL/BLOCKED |
-| Diagram decision | diagram decision recorded | PASS/FAIL/BLOCKED |
-| Sync impact | spec/system sync impact judged | PASS/FAIL/BLOCKED |
-| Blocking unknowns | no unresolved blockers | PASS/FAIL/BLOCKED |
-| Judge strength | required judge level used | PASS/FAIL/BLOCKED |
+Use only when `Review mode: multi_critic`; otherwise record `N/A`.
 
-## Judge Evidence
-
-- Judge level: `<L0 | L1 | L2 | L3>`
-- Judge executor: `<checklist | agent name | multi-lens panel>`
-- Judge verdict: `<PASS | FAIL | BLOCKED>`
-
-Scope reviewed:
-
-- `<files / artifacts / scenario>`
-
-Findings:
-
-- `<blocking or non-blocking issue, or none>`
-
-Required fixes before PASS:
-
-- `<fix or none>`
-
-Evidence checked:
-
-- `<path or validation command and result>`
-
-## Required Corrections Before PASS
-
-| ID | Required correction | Status | Evidence |
+| Expected Critic/lens | Revision | Terminal status | Provenance/result |
 |---|---|---|---|
-| R01 | <fix> | Pending | <path> |
+| `<critic>` | `sha256:<digest>` | completed \| failed \| timed_out \| excluded \| blocked_input | `<path/identity>` |
 
-## Final PASS Conditions
+Every expected Critic has exactly one terminal row. `blocked_input` is terminal; the Judge decides coverage sufficiency.
 
-Before APPLY starts, all must be true:
+## Finding dispositions
 
-1. OpenSpec validation passes when available.
-2. User approval is complete when required.
-3. Final judge returns `PASS` at the required judge level.
-4. Any judge-level downgrade or independence exception is recorded in Judge Evidence with rationale; an evidenced checklist/L1 Judge must still return `PASS`.
-5. This file records PASS.
-6. `.status.json` updates only after PASS.
+| ID | Candidate/direct evidence | Disposition | Blocking | Reason |
+|---|---|---|---|---|
+| `<id>` | `<path>` | contract/internal/improvement/scope/stale | yes/no | `<reason>` |
 
-## Current Decision
+## Remediation set
 
-Do not enter APPLY yet.
+- `<minimal accepted blocker or none>`
+
+## Judge verdict
+
+- Judge identity: `<agent/model/check identity>`
+- Issued at: `<ISO-8601 timestamp>`
+- Review mode: independent | multi_critic
+- Input revision: `sha256:<digest>`
+- Verdict: PASS | FAIL | BLOCKED | STALE
+- Evidence checked: `<paths/commands>`
+
+<!-- machine_record: {"evidence_refs":["<path-or-command>"],"input_revision":"sha256:<digest>","issued_at":"<ISO-8601>","judge_identity":"<identity>","review_mode":"independent|multi_critic","verdict":"PASS|FAIL|BLOCKED|STALE"} -->
+
+## Committer record
+
+- Complete Judge payload recorded unchanged: yes | no
+- Verdict artifact: `apply-readiness.md`
+- `.status.json` updated after PASS: yes | no
+
+Committer must never edit the Judge identity, issued-at timestamp, evidence, disposition, remediation or verdict payload, and must never convert FAIL/BLOCKED/STALE to PASS.

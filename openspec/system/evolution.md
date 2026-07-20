@@ -2,9 +2,9 @@
 
 ## 当前阶段摘要
 
-`openspec-workflow` 已从源项目内的 bridge skill 演进为独立维护和发布的 Claude Code 插件产品。当前稳定阶段具备插件化分发、OpenSpec 单一权威、九类 State Gates、change-time `design.md`、只读 Judge、Direct / Delegated Apply、通用 fix path、bootstrap 与状态回执。
+`openspec-workflow` 已从源项目内的 bridge skill 演进为独立维护和发布的 Claude Code 插件产品。当前稳定阶段具备插件化分发、OpenSpec 单一权威、九类 State Gates、change-time `design.md`、多角色只读审查、冻结 Review Transaction、finding disposition、workflow composition、manifest-bound verdict、Direct / Delegated Apply、通用 fix path、bootstrap 与状态回执。
 
-当前重点不是继续扩大自动化边界，而是保持规范、实现和发布一致，在真实使用反馈下通过 tracked change 演进。
+当前重点不是继续扩大自动化边界，而是保持规范、实现和发布一致，用 scope closure、focused recheck 和机械优先的 closure 约束真实使用中的 Review 扩张与状态漂移。
 
 ## 演进路径
 
@@ -13,10 +13,11 @@ flowchart LR
     Early[早期阶段\n源项目内 bridge skill\nOpenSpec + Superpowers 分工]
     V2[2026-07-09\nv2 state-gates 升级归档\nplugin + gates + judges + design]
     Split[2026-07-11\n拆分为独立仓库]
+    Control[2026-07-20\n冻结 Review / Scope closure / Composition]
     Current[当前阶段\n独立仓库为规范维护与发布权威源]
     Future[后续候选\n按独立 change 评估 enforcement / adapters]
 
-    Early --> V2 --> Split --> Current --> Future
+    Early --> V2 --> Split --> Control --> Current --> Future
 ```
 
 **这张图回答：** 产品如何从源项目内的早期 bridge 形态演进到当前独立、可维护、可发布的插件仓库。
@@ -64,20 +65,44 @@ flowchart LR
 - v2 归档 change 被复制到当前仓库，作为产品演进的历史证据；
 - 源仓库 `ai-develop-process` 中的原副本保持未改动的历史拷贝，本次拆分和基线建设不向该源仓库写入，也不暗示其仍承担当前维护或发布职责。
 
+## 2026-07-20：稳定工作流控制与组合边界
+
+归档 change：
+
+`openspec/changes/archive/2026-07-20-stabilize-workflow-control-and-composition/`
+
+真实会话复盘暴露出四类控制面问题：Reviewer 建议可被静默提升为 scope、异步 Review 混用 revision、OpenSpec 与 Superpowers/domain loop 重复执行，以及 task/verdict/evidence/lifecycle 多状态源冲突。本次稳定化完成：
+
+- 保留 Producer/Worker 与独立 Acceptance Authority 的职责分离；
+- 引入 Outer Owner、Critic、Bridge、Judge、Committer 的明确权限边界；
+- 多 Critic Review 使用 frozen revision、完整 terminal round、单一 Judge 和 canonical finding disposition；
+- scope change 必须等待用户或显式委托 authority，修复后默认 focused recheck；
+- OpenSpec 保留 outer lifecycle/scope/acceptance，Superpowers 和 domain loop 只返回 structured result/evidence；
+- task contract/status 分 revision，Worker result 不直接等于 checkoff PASS；
+- Gate verdict 使用 canonical manifest 和 `workflow-record` 绑定，`PASS / FAIL / BLOCKED / STALE` 与 lifecycle 分离；
+- Sync、artifact consolidation 和 archive structure 优先机械 closure；
+- 新增 validator、52 项压力测试与 CI enforcement，并补齐零 active change 的归档后验证路径。
+
+插件名、主 skill、调用名、版本和 provider/runtime 非目标保持不变。
+
 ## 当前稳定能力
 
 | 能力 | 状态 |
 |---|---|
 | 独立 Plugin 源码根目录与外部 Marketplace 分发 | stable |
 | `openspec-workflow:change` 低摩擦入口 | stable |
-| OpenSpec 单一权威与 artifact model | stable |
+| OpenSpec 单一权威与 concern-scoped artifact/state model | stable |
 | 九个通用 State Gates | stable |
-| Producer / Judge / Committer 分离 | stable |
-| 四个只读 plugin-local Judge agents | stable |
+| Outer Owner / Producer / Worker / Critic / Bridge / Judge / Committer 权限分离 | stable |
+| frozen Review Transaction 与 finding disposition | stable |
+| Apply Readiness、Task Checkoff、Review、Verification、Archive 的六个只读 plugin-local agents | stable |
+| Workflow Composition 与 consume-not-rerun | stable |
+| canonical manifest、`workflow-record` 与 verdict freshness | stable |
 | normal / large `design.md` 与 Diagram Decision | stable |
-| Direct / Delegated Apply 协议 | stable |
+| Direct / Delegated Apply outcome/result 协议 | stable |
+| Mechanical-first Sync / Archive closure | stable |
 | 通用 pure debug / standalone fix path | stable |
-| bootstrap、dependency readiness 与状态回执 | stable |
+| validator、压力测试、CI、bootstrap 与状态回执 | stable |
 
 ## 当前保留的扩展位
 

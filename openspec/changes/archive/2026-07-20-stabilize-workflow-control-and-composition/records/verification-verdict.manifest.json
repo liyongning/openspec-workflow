@@ -1,0 +1,33 @@
+{
+  "digest": "sha256:d3c4fbec9a3b1775547ad71a10c1c434e105459d1b6e6a0a1e75c7bb1ea4c958",
+  "entries": [
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/apply-result.manifest.json",
+      "sha256": "sha256:5de947d71a43018692413e5c618645a5723f4ced823952da4cdbd6ee1b06b793"
+    },
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/task-checkoff-verdict.manifest.json",
+      "sha256": "sha256:2745f5cbf9fa2845e8dd960efc9946c0774287ba6195ba1960fdf3fd03b270fc"
+    },
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/implementation-review-verdict.manifest.json",
+      "sha256": "sha256:c84f850344bcc9ffb7b7d9bcf864b15b2089b1de3299be020141bd06d4c7de62"
+    },
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/verification-evidence-r2.json",
+      "sha256": "sha256:55c9b7c28507230bc69a2ca44b6c724d080b834db3d83bf07579cd2d83330256"
+    },
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/specs/openspec-workflow-governance/spec.md",
+      "sha256": "sha256:43723fb8d283f55ff7b60adbc29c505dd112e98ac44cb05bd6144ac3adb80199"
+    }
+  ],
+  "kind": "verdict",
+  "name": "verification",
+  "schema_version": 1
+}

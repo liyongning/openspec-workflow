@@ -1,0 +1,58 @@
+{
+  "gate": "sync",
+  "gate_type": "mechanical_closure",
+  "executed_at": "2026-07-20T04:59:03Z",
+  "verification_verdict": "sha256:d3c4fbec9a3b1775547ad71a10c1c434e105459d1b6e6a0a1e75c7bb1ea4c958",
+  "implementation_result": "sha256:7050096ecc914c3add6191699c47f8d6382909fa920de56630ba0faef7c3b222",
+  "stable_spec_decision": "synced",
+  "system_decision": "synced",
+  "updated_paths": [
+    "openspec/specs/openspec-workflow-governance/spec.md",
+    "openspec/system/README.md",
+    "openspec/system/business-design.md",
+    "openspec/system/technical-design.md",
+    "openspec/system/evolution.md",
+    "openspec/system/team-conventions.md"
+  ],
+  "implementation_consistency": {
+    "README_plugin_references_templates_agents": "already completed and verified in APPLY; not rewritten during SYNC",
+    "plugin_name": "openspec-workflow",
+    "main_skill": "change",
+    "invocation": "openspec-workflow:change",
+    "version_changed": false
+  },
+  "checks": [
+    {
+      "command": "openspec validate --all --strict --no-interactive",
+      "result": "PASS",
+      "items": 2
+    },
+    {
+      "command": "python3 scripts/validate_workflow_contracts.py",
+      "result": "PASS"
+    },
+    {
+      "command": "claude plugin validate --strict .claude-plugin/plugin.json",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "delta requirement title coverage",
+      "result": "PASS",
+      "requirements": 11,
+      "missing": 0,
+      "non_unique": 0
+    },
+    {
+      "command": "system sync markers and Markdown fence balance",
+      "result": "PASS"
+    }
+  ],
+  "scope_change": null,
+  "semantic_ambiguity": [],
+  "blocking_findings": [],
+  "remediation_set": []
+}

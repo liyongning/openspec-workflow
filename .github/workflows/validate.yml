@@ -28,3 +28,9 @@ jobs:
 
       - name: Validate OpenSpec
         run: openspec validate --all --strict --no-interactive
+
+      - name: Run workflow contract unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate workflow contracts
+        run: python3 scripts/validate_workflow_contracts.py

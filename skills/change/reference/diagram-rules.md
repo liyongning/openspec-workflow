@@ -2,7 +2,7 @@
 
 Diagrams are formal specification source when a change needs them. Mermaid source is authoritative by default.
 
-## Diagram Decision Gate
+## Diagram Decision
 
 normal and large changes MUST record a Diagram Decision in `design.md`:
 
@@ -13,6 +13,8 @@ Diagram Decision:
 - diagram types: <flowchart / sequenceDiagram / stateDiagram-v2 / ...>
 - authoritative source: <path / section>
 ```
+
+Field presence, declared source existence and Mermaid-source preservation are Mechanical checks. A semantic Judge is needed only when diagram sufficiency for a high-risk boundary is genuinely ambiguous. Diagram checks must not start a new open-ended design review.
 
 ## When diagrams are required
 

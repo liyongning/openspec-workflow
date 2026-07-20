@@ -1,0 +1,64 @@
+{
+  "gate": "task-checkoff",
+  "review_mode": "independent",
+  "focus": "archive-closure validator remediation only",
+  "task_contract": "tasks.md",
+  "originating_handoff_revision": "sha256:5951c3c2a63dc260cb77b489c5ae615d81858ce231ddb51b42d2a72ed1a2da8d",
+  "structured_result": "records/apply-result.json",
+  "result_revision": "sha256:2865204142370511e9034c46b8ad79a1f157d2415edde39f41f45eaf15584f36",
+  "apply_result_manifest": "sha256:7050096ecc914c3add6191699c47f8d6382909fa920de56630ba0faef7c3b222",
+  "files_changed": [
+    ".github/workflows/validate.yml",
+    "README.md",
+    "agents/openspec-apply-readiness-judge.md",
+    "agents/openspec-archive-judge.md",
+    "agents/openspec-implementation-review-judge.md",
+    "agents/openspec-review-critic.md",
+    "agents/openspec-task-checkoff-judge.md",
+    "agents/openspec-verification-judge.md",
+    "scripts/validate_workflow_contracts.py",
+    "skills/change/SKILL.md",
+    "skills/change/reference/archive-consolidation.md",
+    "skills/change/reference/artifact-model.md",
+    "skills/change/reference/bootstrap.md",
+    "skills/change/reference/delegation.md",
+    "skills/change/reference/diagram-rules.md",
+    "skills/change/reference/state-gates.md",
+    "skills/change/reference/workflow-composition.md",
+    "skills/change/templates/change/acceptance-matrix-template.md",
+    "skills/change/templates/change/apply-readiness-template.md",
+    "skills/change/templates/composition/phase-task-result-template.md",
+    "skills/change/templates/delegation/task-worker-handoff-template.md",
+    "skills/change/templates/delegation/task-worker-result-template.md",
+    "skills/change/templates/judge/apply-readiness-input-template.md",
+    "skills/change/templates/judge/archive-input-template.md",
+    "skills/change/templates/judge/implementation-review-input-template.md",
+    "skills/change/templates/judge/task-checkoff-input-template.md",
+    "skills/change/templates/judge/verification-input-template.md",
+    "skills/change/templates/system/README-template.md",
+    "skills/change/templates/system/business-design-template.md",
+    "skills/change/templates/system/evolution-template.md",
+    "skills/change/templates/system/team-conventions-template.md",
+    "skills/change/templates/system/technical-design-template.md",
+    "tests/test_workflow_contracts.py"
+  ],
+  "evidence_refs": [
+    "records/apply-evidence.json"
+  ],
+  "handoff_deviations": [],
+  "remaining_work": [
+    "Task 6 stable spec/system synchronization remains owned by SYNC"
+  ],
+  "scope_change_request": null,
+  "safe_resume_point": "Focused Task Checkoff, Implementation Review, and Verification rechecks before SYNC",
+  "producer_worker_identity": [
+    "host producer"
+  ],
+  "proposed_checkbox_writer": "deterministic Committer after independent PASS",
+  "checks": [
+    "zero active changes are valid after archive",
+    "every existing active tracked change still requires .status.json",
+    "focused regression test failed before the fix and passes after it",
+    "no scope or normative acceptance changed"
+  ]
+}

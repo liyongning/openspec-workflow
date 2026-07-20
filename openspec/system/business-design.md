@@ -13,8 +13,11 @@
 - 使用者需要理解过多内部流程、角色和技能名称，才能启动一次变更；
 - proposal、design、plan、实现、验证和长期规范之间容易职责混淆；
 - 产出者可能同时负责自我裁决和状态写入，高风险状态跃迁缺少独立证据审查；
+- 多 Reviewer 可能针对不同 revision 工作，早到 finding 触发边审边改，后到结果失去 freshness；
+- Reviewer 提出的技术增强可能被直接提升为当前 blocker，造成 change scope 和 review surface 持续扩张；
 - normal / large change 可能在目标、设计、验收或同步影响尚不清晰时过早进入 APPLY；
 - 委派给外部 worker 后，任务结果可能被误当作完成证明；
+- OpenSpec 外层 Gate 与 Superpowers/domain loop 内层步骤可能重复规划、Review、Verification 或产生多套状态；
 - fix path 容易被过度流程化，或与未归档 change、无关脏改动混在一起；
 - OpenSpec 之外可能出现并行正式文档，造成长期权威漂移。
 
@@ -25,10 +28,13 @@
 1. **低摩擦入口**：用户只需描述意图，由 `/openspec-workflow:change` 完成路径分类和下一步编排。
 2. **单一权威**：正式结论统一落入 OpenSpec，减少多套文档和状态源漂移。
 3. **可裁决推进**：关键状态跃迁有明确输入、检查项、判定与失败回退路径。
-4. **风险匹配**：trivial、normal、large、discovery/spike 与 pure debug 使用不同强度的产物和 Judge。
-5. **独立审查**：高风险 gate 由比 Producer 更独立的 Judge 裁决，Judge 默认只读。
-6. **可控委派**：worker 只执行有边界的任务，Host 保留审查、验证和任务完成权。
-7. **可维护分发**：skill、references、templates 与 judge agents 在同一插件产品中版本化和发布。
+4. **冻结审查**：同一 Review round 的 Critics 使用同一 revision，完整收集后由单一 Judge 裁决。
+5. **Scope closure**：技术建议按当前 acceptance disposition；新能力和新风险模型不能静默成为当前 blocker。
+6. **组合复用**：OpenSpec Gate 消费 Superpowers/domain loop 的 structured result/evidence，不默认重复规划、Review 或 Verification。
+7. **状态可信**：verdict、task、evidence、lifecycle 和 runtime liveness 各有唯一 authority，引用绑定 canonical manifest。
+8. **风险匹配**：trivial、normal、large、discovery/spike 与 pure debug 使用不同强度的产物和 Judge。
+9. **可控委派**：worker 只执行有边界的 outcome，外层保留验收和状态所有权。
+10. **可维护分发**：skill、references、templates、validator 与 judge agents 在同一插件产品中版本化和验证。
 
 ## 关键用户与角色
 
@@ -36,12 +42,16 @@
 |---|---|---|
 | 需求提出者 / 仓库使用者 | 用自然语言启动工作，知道当前状态和下一步 | 单一入口、路径分类、短状态回执 |
 | 仓库维护者 | 保持规范、实现、验证与发布一致 | OpenSpec 产物模型、SYNC、Archive consolidation |
-| Host / Producer | 产出设计、实现和证据，但不遗漏关键前置条件 | 模板、references、Apply Readiness 与任务检查 |
-| Reviewer / Judge | 在低上下文中按证据做独立裁决 | 固定 gate 规则、只读 judge agents、统一 verdict 形态 |
-| 可选 Worker | 在受限范围内完成单个 APPLY 任务 | handoff/result 协议、文件白名单、停止条件 |
+| Outer Owner / Host | 保存用户决策，维护 outcome contract 和 scope authority | scope-change escalation、Gate orchestration、短状态回执 |
+| Producer | 产出 proposal/design/plan/code/test/evidence | 模板、references、Apply Readiness 与独立 acceptance |
+| Critic | 对同一冻结 snapshot 提供多视角候选 finding | 只读 Critic agent、revision/provenance contract、禁止 scope/state 写入 |
+| Bridge | 序列化授权输入、冻结 snapshot、收集完整 round 并路由结果 | canonical manifest、terminal coverage、精确重复标记 |
+| Judge / Adjudicator | 对照当前 acceptance 做 disposition 和单一 verdict | 固定 gate 规则、只读 judge agents、focused remediation |
+| Committer | 按完整 verdict 写最小 task/lifecycle/reference 状态 | `workflow-record`、`.status.json` 与 checkbox 写入约束 |
+| 可选 Worker | 在受限范围内完成一个 outcome task | handoff/result 协议、文件白名单、停止条件 |
 | 插件发布者 | 维护 Plugin 源码，并通过统一目录分发 workflow 能力 | 插件根目录、外部 Marketplace 条目、版本与验证约定 |
 
-Producer、Judge、Committer 是内部治理职责。默认不要求普通用户理解或手动操纵这些角色。
+这些是内部治理职责。默认不要求普通用户理解或手动操纵角色拓扑。
 
 ## 核心能力
 
@@ -76,6 +86,22 @@ normal / large change 必须使用 `design.md` 记录技术方案、边界、取
 ### 8. Bootstrap、可观察性与依赖准备
 
 缺少 system baseline、插件资产或依赖时，插件先说明缺失项、原因、准备动作与影响，并在有外部副作用前取得授权。
+
+### 9. Frozen Review Transaction
+
+Bridge 冻结 revision 和 Critic set，等待完整 terminal round；Judge 只对一个 snapshot 执行 semantic merge、finding disposition、remediation 和 verdict，Committer 再登记状态。
+
+### 10. Finding Disposition 与 Scope Authority
+
+Critic finding 先按当前 scope/acceptance 分类。契约外增强保持 non-blocking 或请求 scope decision；只有当前契约 blocker 能进入自动修复集合。
+
+### 11. Workflow Composition
+
+OpenSpec 拥有 outer lifecycle、scope、acceptance、artifact 和 Gate；Superpowers、Worker、Production UI Loop 等 inner workflow 拥有执行方法和局部循环，只返回一个 structured result/evidence package。
+
+### 12. Manifest-bound State Authority
+
+Gate 使用 dependency manifest 标识受审 revision，artifact 内 `workflow-record` 与 `.status.json` reference 必须一致。Task contract/status、Gate verdict/lifecycle 与 runtime liveness 分 concern 管理。
 
 ## 核心业务流程
 

@@ -1,0 +1,58 @@
+{
+  "evidence_refs": [
+    "records/apply-evidence.json"
+  ],
+  "files_changed": [
+    ".github/workflows/validate.yml",
+    "README.md",
+    "agents/openspec-apply-readiness-judge.md",
+    "agents/openspec-archive-judge.md",
+    "agents/openspec-implementation-review-judge.md",
+    "agents/openspec-review-critic.md",
+    "agents/openspec-task-checkoff-judge.md",
+    "agents/openspec-verification-judge.md",
+    "scripts/validate_workflow_contracts.py",
+    "skills/change/SKILL.md",
+    "skills/change/reference/archive-consolidation.md",
+    "skills/change/reference/artifact-model.md",
+    "skills/change/reference/bootstrap.md",
+    "skills/change/reference/delegation.md",
+    "skills/change/reference/diagram-rules.md",
+    "skills/change/reference/state-gates.md",
+    "skills/change/reference/workflow-composition.md",
+    "skills/change/templates/change/acceptance-matrix-template.md",
+    "skills/change/templates/change/apply-readiness-template.md",
+    "skills/change/templates/composition/phase-task-result-template.md",
+    "skills/change/templates/delegation/task-worker-handoff-template.md",
+    "skills/change/templates/delegation/task-worker-result-template.md",
+    "skills/change/templates/judge/apply-readiness-input-template.md",
+    "skills/change/templates/judge/archive-input-template.md",
+    "skills/change/templates/judge/implementation-review-input-template.md",
+    "skills/change/templates/judge/task-checkoff-input-template.md",
+    "skills/change/templates/judge/verification-input-template.md",
+    "skills/change/templates/system/README-template.md",
+    "skills/change/templates/system/business-design-template.md",
+    "skills/change/templates/system/evolution-template.md",
+    "skills/change/templates/system/team-conventions-template.md",
+    "skills/change/templates/system/technical-design-template.md",
+    "tests/test_workflow_contracts.py"
+  ],
+  "findings_or_blockers": [],
+  "handoff_deviations": [],
+  "input_revision": "sha256:5951c3c2a63dc260cb77b489c5ae615d81858ce231ddb51b42d2a72ed1a2da8d",
+  "outputs": [
+    "role/review/Gate governance contracts",
+    "canonical manifest/status validator and tests",
+    "outcome-level result/delegation templates",
+    "generic target-system bootstrap templates",
+    "README and CI validation updates",
+    "archive-safe zero-active-change workflow validation"
+  ],
+  "remaining_unknowns": [
+    "Task 6 stable spec/system synchronization remains owned by SYNC"
+  ],
+  "result_revision": "sha256:2865204142370511e9034c46b8ad79a1f157d2415edde39f41f45eaf15584f36",
+  "safe_resume_point": "Focused Task Checkoff, Implementation Review, and Verification rechecks before SYNC",
+  "scope_change_request": null,
+  "status": "completed"
+}

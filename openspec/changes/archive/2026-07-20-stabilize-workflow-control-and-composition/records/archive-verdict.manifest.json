@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": "archive",
+  "kind": "verdict",
+  "entries": [
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/verification-verdict.manifest.json",
+      "kind": "file",
+      "sha256": "sha256:9a6fbf54a3ffbf87aca0eadb48d7c5a165e330725723b05267591f47475088c2"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/sync-verdict.manifest.json",
+      "kind": "file",
+      "sha256": "sha256:89a59c686f35ea8e1805d6534789b8bce3612475bdad24da189d9bdf8c82593a"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/archive-closure-evidence.json",
+      "kind": "file",
+      "sha256": "sha256:23df751051264eedc9fc206ac5c78b3bf308a66ca14e1e639b2bb479cb85d587"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/verify.md",
+      "kind": "file",
+      "sha256": "sha256:2d4060758b36552f2657a0afb961868c867627bbd63fd7a3962bbd6fa89fe91b"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/sync.md",
+      "kind": "file",
+      "sha256": "sha256:e5d906ad15b9f679113b067dbe6c0b2bfc528729b66b974f376b205ee8bf1b78"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/tasks.md",
+      "kind": "file",
+      "sha256": "sha256:4a831beaf86b0a328eac54b0e36fe25a37a7b06aad49c4b779c3e7aa53ec96ce"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/design.md",
+      "kind": "file",
+      "sha256": "sha256:3f122e8d7203bf007582c6e90cb70147b8399cc8de0d474b049b96a4961acdee"
+    }
+  ],
+  "digest": "sha256:39ca1c11962df9fbb9db206650222312c787f59f79ae1c62c654e92387f98393"
+}

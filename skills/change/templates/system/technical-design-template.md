@@ -1,99 +1,189 @@
-# System Technical Design
+# <目标系统名称> 技术设计
 
-## 技术目标
+> 本文描述目标系统当前稳定的运行与架构事实。必须用目标仓库中的真实部署单元、模块、接口、存储和质量约束替换占位符。工程 workflow 职责不是默认产品组件。
 
-- 当前项目为什么需要 system 层技术资产？
-- 它如何帮助人和 AI 建立统一的系统级上下文？
-- 哪些技术结论需要长期沉淀，而不是只留在单次 change 中？
+## 技术目标与设计边界
 
-## 分层与模块
+- 支撑的业务目标：`<链接到 business-design.md 的目标或能力>`
+- 主要质量目标：`<可用性 / 延迟 / 吞吐 / 一致性 / 成本 / 可维护性>`
+- 当前技术边界：`<本设计覆盖的系统、服务、客户端或设备>`
+- 明确不覆盖：`<外部系统内部实现、临时迁移脚本或单次 change 方案>`
+
+## 运行与部署上下文
+
+| 项目 | 当前事实 |
+|---|---|
+| 运行形态 | `<单体 / 服务集群 / 函数 / 客户端 / CLI / 库 / 设备>` |
+| 部署环境 | `<开发 / 测试 / 预发布 / 生产及差异>` |
+| 计算与网络边界 | `<进程、容器、主机、区域、VPC、设备>` |
+| 入口 | `<域名、API、消息主题、命令或 UI>` |
+| 外部运行依赖 | `<平台、第三方、基础设施>` |
+| 发布与回滚单元 | `<artifact、service、package 或 image>` |
+
+### 系统上下文与组件图
+
+用目标系统真实名称替换下列 C4 风格占位节点。图中边界应与部署和责任边界一致。
 
 ```mermaid
 flowchart TB
-    SYS[openspec/system\n系统级长期上下文]
-    SPECS[openspec/specs\n模块 / 领域规范]
-    CHANGES[openspec/changes\n单次变更工作区]
-    PLUGIN[openspec-workflow plugin]
-    SKILL[skill: change\n流程入口]
-    GATES[State Gates\nProducer / Judge / Committer]
-    EXEC[代码 / 测试 / 产物]
+    User["<用户 / 调用方>"]
+    Operator["<运维或管理角色>"]
+    External["<外部系统>"]
 
-    SYS --> SKILL
-    SPECS --> SKILL
-    PLUGIN --> SKILL
-    PLUGIN --> GATES
-    SKILL --> CHANGES
-    GATES --> CHANGES
-    CHANGES --> SPECS
-    CHANGES --> SYS
-    CHANGES --> EXEC
+    subgraph Boundary["<目标系统边界>"]
+        Entry["<入口组件>"]
+        ComponentA["<业务组件 A>"]
+        ComponentB["<业务组件 B>"]
+        Async["<异步处理组件>"]
+        Store[("<数据存储>")]
+
+        Entry --> ComponentA
+        ComponentA --> ComponentB
+        ComponentA --> Async
+        ComponentB --> Store
+        Async --> Store
+    end
+
+    User --> Entry
+    Operator --> Boundary
+    ComponentB <--> External
 ```
 
-**这张图回答什么问题：** system、spec、change、workflow plugin、gate 与实现产物之间的技术分层与依赖关系。
+**这张图回答：** `<运行边界内有哪些主要组件，人与外部系统如何连接>`
 
-**这张图不展开什么：** 不展开具体业务模块或代码实现细节。
+**这张图不展开：** `<类、函数、字段或单次发布步骤>`
 
-## 关键数据流 / 控制流
+## 模块与组件
+
+| 模块 / 组件 | 主要职责 | 运行单元 | 依赖 | 拥有的数据 | 实现位置 |
+|---|---|---|---|---|---|
+| `<名称>` | `<单一主要职责>` | `<process / service / package>` | `<内部或外部依赖>` | `<数据范围>` | `<path>` |
+
+记录以下边界：
+
+- 哪些调用允许跨模块，哪些必须经由公开接口；
+- 哪个组件拥有写权限，其他组件如何读取或请求变更；
+- 同步与异步边界；
+- 可独立部署、扩缩容、回滚或替换的最小单元。
+
+## 数据流与控制流
+
+选择一个最关键的成功路径和至少一个重要失败分支，替换下列占位符。
 
 ```mermaid
 sequenceDiagram
-    participant User as 用户/需求提出者
-    participant Skill as openspec-workflow:change
-    participant System as system 资产层
-    participant Spec as 主规范层
-    participant Change as changes 工作区
-    participant Judge as Gate Judge
-    participant Code as 代码/测试/产物
+    participant Caller as <调用方>
+    participant Interface as <入口接口>
+    participant Core as <核心组件>
+    participant Store as <数据存储>
+    participant Dependency as <外部依赖>
 
-    User->>Skill: 提出变更意图
-    Skill->>System: 读取系统级基线
-    Skill->>Spec: 读取当前主规范
-    Skill->>Change: 创建/更新 proposal/design/plan/tasks/spec delta
-    Skill->>Judge: 请求关键 gate 判定
-    Judge-->>Skill: PASS / FAIL / BLOCKED
-    Skill->>Code: APPLY 实现
-    Skill->>Judge: Review / Verify / Archive 判定
-    Change->>Spec: SYNC 时更新主规范
-    Change->>System: SYNC 时更新 system 资产
+    Caller->>Interface: <请求 / 事件>
+    Interface->>Core: <已校验命令>
+    Core->>Store: <读取或写入>
+    Store-->>Core: <结果>
+    Core->>Dependency: <可选外部调用>
+    alt 成功
+        Dependency-->>Core: <成功响应>
+        Core-->>Interface: <领域结果>
+        Interface-->>Caller: <对外结果>
+    else 超时或失败
+        Dependency-->>Core: <错误 / 超时>
+        Core-->>Interface: <重试、降级或失败语义>
+        Interface-->>Caller: <稳定错误结果>
+    end
 ```
 
-**这张图回答什么问题：** 一次 change 如何依赖 system/spec 资产，通过 gate 推进，并在完成后把稳定结论同步回长期资产。
+**这张图回答：** `<关键请求或事件如何穿过组件并产生结果>`
 
-**这张图不展开什么：** 不展开具体 agent prompt、工具调用参数或命令细节。
+**这张图不展开：** `<所有边缘场景或协议字段>`
 
-## 模块边界与依赖原则
+补充说明：
 
-至少说明：
+- 事务或一致性边界：`<说明>`
+- 幂等、重试和去重位置：`<说明>`
+- 异步确认、补偿或最终一致性：`<说明>`
+- 背压、限流或批处理策略：`<说明>`
 
-- `openspec/system/` 负责整体认知。
-- `openspec/specs/` 负责模块/领域规范。
-- `openspec/changes/` 负责单次变更。
-- `openspec-workflow` plugin 负责打包 skill、references、templates、judge agents。
-- `openspec-workflow:change` skill 负责低摩擦入口和流程编排。
-- Judge agent 只负责判定，不负责写正式产物。
+## 接口
 
-## 核心技术约束
+| 接口 | 提供方 → 消费方 | 协议 / 版本 | 输入与输出 | 兼容性规则 | 超时 / 错误语义 | 合同来源 |
+|---|---|---|---|---|---|---|
+| `<API / event / CLI / file>` | `<from → to>` | `<HTTP / gRPC / event / vN>` | `<摘要>` | `<演进规则>` | `<行为>` | `<schema/spec/path>` |
 
-至少说明：
+区分公开接口、内部接口和运维接口。接口语义由 OpenSpec 中的稳定 requirement 或明确的合同源约束；实现细节不能静默改变兼容性承诺。
 
-- normal / large change 必须有 `design.md`。
-- 复杂方案必须在 `design.md` 记录 Diagram Decision。
-- 正式图默认使用 Mermaid。
-- 复杂方案最少 1 张结构图 + 1 张流程/时序图。
-- APPLY 前必须通过 Apply Readiness Gate。
-- APPLY 后 VERIFY 前必须通过 Implementation Review Gate。
-- change 完成后必须评估是否更新 system 层。
+## 数据与存储
 
-## 当前实现状态
+| 数据集 / 存储 | 所有者 | 用途 | 一致性与事务 | 保留 / 删除 | 备份 / 恢复 | 敏感级别 |
+|---|---|---|---|---|---|---|
+| `<名称>` | `<组件 / 团队>` | `<用途>` | `<模型>` | `<策略>` | `<RPO / RTO>` | `<分类>` |
 
-说明当前项目 system 层已经落地了哪些能力，仍保留哪些扩展位。
+说明：
+
+- 数据模型和关键标识；
+- schema 演进与回滚策略；
+- 缓存和派生数据的失效规则；
+- 数据迁移、重放、归档和删除边界；
+- 跨区域、租户或账户隔离要求。
+
+## 可靠性
+
+- 可用性 / SLO：`<目标与测量窗口>`
+- 容量与性能边界：`<吞吐、延迟、资源或配额>`
+- 故障模型：`<依赖失败、部分失败、进程退出、网络分区等>`
+- 重试、熔断、降级和恢复：`<策略>`
+- 灾备、备份、RPO / RTO：`<策略>`
+- 发布、回滚和兼容窗口：`<策略>`
+
+## 安全
+
+- 信任边界与威胁主体：`<说明>`
+- 身份认证与授权：`<机制与最小权限>`
+- 密钥和凭据：`<存储、轮换、访问>`
+- 数据保护：`<传输、静态、脱敏、删除>`
+- 审计与合规：`<事件、保留、访问责任>`
+- 供应链与依赖安全：`<锁定、扫描、来源>`
+
+## 可观测性
+
+| 信号 | 关键内容 | 关联标识 | 告警 / 看板 | 保留策略 |
+|---|---|---|---|---|
+| 日志 | `<事件和字段>` | `<request / trace / entity id>` | `<位置>` | `<期限>` |
+| 指标 | `<SLI、容量、错误率>` | `<维度>` | `<位置>` | `<期限>` |
+| Trace | `<关键跨度>` | `<trace id>` | `<位置>` | `<采样 / 期限>` |
+
+同时说明健康检查、审计事件、故障定位入口，以及哪些用户可见结果能够与内部信号关联。
+
+## 约束与决策
+
+### 固定约束
+
+| 约束 | 来源 | 影响 | 可重新评估条件 |
+|---|---|---|---|
+| `<技术、法规、平台或兼容性约束>` | `<来源>` | `<设计影响>` | `<条件>` |
+
+### 关键决策
+
+| 日期 / 版本 | 决策 | 备选方案 | 选择原因 | 后果 | 权威记录 |
+|---|---|---|---|---|---|
+| `<日期>` | `<采用什么>` | `<拒绝什么>` | `<原因>` | `<收益与代价>` | `<change / ADR-equivalent OpenSpec path>` |
+
+OpenSpec 是正式架构与变更结论的唯一产物层；不要在仓库其他目录维护并行 ADR、设计或评审权威副本。
+
+## 当前限制与待确认项
+
+| 项目 | 当前影响 | 临时处理 | 负责人 | 计划 / change |
+|---|---|---|---|---|
+| `<限制或未知项>` | `<影响>` | `<现状>` | `<角色>` | `<路径>` |
 
 ## 变更触发规则
 
-当 change 影响以下任一内容时，SYNC 必须评估是否更新本文档：
+当 change 影响以下任一内容时，SYNC 必须评估并按需更新本文档：
 
-- 系统级模块边界
-- 技术栈或核心依赖
-- 主要控制流、数据流、状态流
-- 安全、权限、性能、部署、发布模型
-- workflow / gate / agent 的使用规则
+- 运行或部署边界；
+- 模块职责、所有权或主要依赖；
+- 数据流、控制流、接口或兼容性；
+- 数据所有权、schema、保留或迁移策略；
+- 可靠性、安全、可观测性目标；
+- 固定约束、关键决策或已知限制。

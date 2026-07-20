@@ -1,0 +1,28 @@
+{
+  "gate": "implementation-review",
+  "review_mode": "independent",
+  "round_id": "N/A",
+  "scope_authority": "user; no scope change requested or delegated",
+  "focus": [
+    "zero-active-change validator remediation",
+    "regression preservation for per-active-change status",
+    "refreshed APPLY result and Task Checkoff evidence"
+  ],
+  "evidence_refs": [
+    "records/apply-result.manifest.json",
+    "records/task-checkoff-verdict.manifest.json",
+    "records/apply-readiness-verdict.manifest.json",
+    "records/task-checkoff-r2-input.json",
+    "implementation.md"
+  ],
+  "forbidden": [
+    "new broad review",
+    "scope expansion",
+    "stable spec/system SYNC work"
+  ],
+  "required_outcome": "confirm focused remediation preserves accepted governance contract and archive lifecycle",
+  "expected_critic_set": "N/A",
+  "critic_terminal_results_and_provenance": "N/A",
+  "structured_multi_critic_result": "N/A",
+  "coverage_decision": "N/A"
+}

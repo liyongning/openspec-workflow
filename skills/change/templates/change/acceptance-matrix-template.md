@@ -1,40 +1,22 @@
-# Acceptance Matrix: <change-name>
+# Acceptance Coverage View: <change-name>
 
-## Verdict Rule
+This matrix is a derived coverage view. Delta spec requirements/scenarios remain normative acceptance authority.
 
-This change may enter APPLY only when:
+## Frozen revision
 
-- all A criteria are PASS or explicitly out of scope with reason
-- all pressure tests are decidable
-- Apply Readiness verdict is PASS
-- user review is complete when required
+- Delta spec revision: `sha256:<digest>`
+- Coverage-view revision: `sha256:<digest>`
 
-## Acceptance Criteria
+## Acceptance coverage
 
-| ID | Criterion | Measurable rule | Evidence file | Judge level | Pass / fail rule |
-|---|---|---|---|---|---|
-| A01 | <criterion> | <measurable rule> | <path> | L0/L1/L2/L3 | <pass/fail rule> |
+| Requirement/scenario | Derived criterion | Evidence target | Mechanical/semantic Judge | Covered |
+|---|---|---|---|---|
+| `<spec scenario>` | `<criterion>` | `<path>` | Mechanical/Checklist/Independent | yes/no |
 
-## Pressure Tests
+## Pressure scenarios
 
-| ID | Input prompt / scenario | Expected path | Required artifacts / decisions | Forbidden behavior | Expected verdict |
-|---|---|---|---|---|---|
-| P01 | <scenario> | <path> | <required> | <forbidden> | PASS/FAIL/BLOCKED |
+| Scenario | Expected path | Required evidence | Forbidden behavior |
+|---|---|---|---|
+| `<scenario>` | `<path>` | `<evidence>` | `<forbidden>` |
 
-## Judge Output Format
-
-```markdown
-Verdict: PASS | FAIL | BLOCKED
-
-Scope reviewed:
-- <files / artifacts / scenario>
-
-Findings:
-- <blocking or non-blocking issue>
-
-Required fixes before PASS:
-- <fix or none>
-
-Evidence checked:
-- <path or command>
-```
+This file does not independently decide Apply Readiness and cannot override scope or normative acceptance.

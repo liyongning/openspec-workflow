@@ -1,0 +1,51 @@
+{
+  "accepted_blockers": [
+    "deterministic manifests and freshness",
+    "status/reference invariants and containment",
+    "review modes and terminal statuses",
+    "initial PROPOSE writer authority",
+    "Outer Owner versus Bridge",
+    "complete result envelope and failed routing",
+    "single REVIEW candidate path",
+    "generic target-system templates",
+    "verdict identity/timestamp",
+    "Archive escalation semantics"
+  ],
+  "critic_round_fields": "N/A",
+  "evidence_refs": [
+    "records/apply-result.manifest.json",
+    "records/task-checkoff-verdict.manifest.json",
+    "records/apply-evidence.json",
+    "implementation.md",
+    "review.md"
+  ],
+  "forbidden": [
+    "new broad review",
+    "scope expansion",
+    "stable spec/system SYNC work"
+  ],
+  "gate": "implementation-review",
+  "input_revision_source": "focused remediation of implementation-review-r1 FAIL",
+  "recheck_scope": [
+    "scripts/validate_workflow_contracts.py",
+    "tests/test_workflow_contracts.py",
+    "skills/change/SKILL.md",
+    "skills/change/reference/artifact-model.md",
+    "skills/change/reference/state-gates.md",
+    "skills/change/reference/workflow-composition.md",
+    "skills/change/reference/delegation.md",
+    "skills/change/reference/bootstrap.md",
+    "skills/change/reference/archive-consolidation.md",
+    "agents/*.md",
+    "skills/change/templates/**/*.md",
+    "README.md"
+  ],
+  "review_mode": "independent",
+  "round_id": "implementation-review-r2-focused",
+  "scope_authority": "user; no scope change requested or delegated",
+  "task_checkoff": {
+    "issued_at": "2026-07-17T01:32:06Z",
+    "revision": "sha256:d2a5e9564f7f28f1d275732cbb78f6acc9929c7dc38d6c4222a08b8649f67a16",
+    "verdict": "PASS"
+  }
+}

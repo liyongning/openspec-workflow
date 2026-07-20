@@ -1,0 +1,54 @@
+{
+  "phase": "done",
+  "state": "completed",
+  "active_gate": null,
+  "current_scope_revision": "sha256:5951c3c2a63dc260cb77b489c5ae615d81858ce231ddb51b42d2a72ed1a2da8d",
+  "latest_verdict_refs": {
+    "apply-readiness": {
+      "verdict": "PASS",
+      "revision": "sha256:80ea17328004562c335eec6827d55b02500662ab931b42bcfe5518b803e6e739",
+      "artifact": "apply-readiness.md",
+      "manifest": "records/apply-readiness-verdict.manifest.json"
+    },
+    "task-checkoff": {
+      "verdict": "PASS",
+      "revision": "sha256:623c87c0c4db04af7b62ee634ad3b56c36b6451bd03e6789e01c2bf36565184b",
+      "artifact": "implementation.md",
+      "manifest": "records/task-checkoff-verdict.manifest.json"
+    },
+    "implementation-review": {
+      "verdict": "PASS",
+      "revision": "sha256:d5a17dd71be2c35c24c15f9a55e342de7b0cd382b88cc363a5c6a1b7e4c4e466",
+      "artifact": "review.md",
+      "manifest": "records/implementation-review-verdict.manifest.json"
+    },
+    "verification": {
+      "verdict": "PASS",
+      "revision": "sha256:d3c4fbec9a3b1775547ad71a10c1c434e105459d1b6e6a0a1e75c7bb1ea4c958",
+      "artifact": "verify.md",
+      "manifest": "records/verification-verdict.manifest.json"
+    },
+    "sync": {
+      "verdict": "PASS",
+      "revision": "sha256:ab132d33d94644f7fe7a30f3b86c8ef036af95492214513b57cb95098732fec8",
+      "artifact": "sync.md",
+      "manifest": "records/sync-verdict.manifest.json"
+    },
+    "archive": {
+      "verdict": "PASS",
+      "revision": "sha256:39ca1c11962df9fbb9db206650222312c787f59f79ae1c62c654e92387f98393",
+      "artifact": "archive.md",
+      "manifest": "records/archive-verdict.manifest.json"
+    }
+  },
+  "latest_result_refs": {
+    "apply": {
+      "status": "completed",
+      "revision": "sha256:7050096ecc914c3add6191699c47f8d6382909fa920de56630ba0faef7c3b222",
+      "artifact": "implementation.md",
+      "manifest": "records/apply-result.manifest.json"
+    }
+  },
+  "blocker": null,
+  "paused_reason": null
+}

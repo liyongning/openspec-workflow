@@ -6,9 +6,12 @@
 
 - OpenSpec 是唯一权威产物层；
 - Superpowers 只提供阶段内执行纪律；
-- Bridge skill 负责意图分类、流程编排和 gate 调度；
-- Judge agents 只读裁决，不写 artifact 或状态；
-- 插件定义委派协议，但不内置具体外部 worker adapter。
+- Outer Owner/Host 拥有用户决策、scope 与 acceptance，Bridge 只负责冻结、收集和路由；
+- Critic 只提出冻结 revision 上的候选 finding，Judge 独占 disposition/remediation/verdict；
+- Committer 只登记完整 verdict 并执行最小状态写入；
+- inner workflow 通过 structured result/evidence 与 outer Gate 组合，Gate 采用 consume-not-rerun；
+- verdict 绑定 canonical dependency manifest，lifecycle、task、evidence 和 runtime liveness 使用 concern-scoped authority；
+- 插件定义委派协议，但不内置具体外部 worker adapter 或持久化 workflow runtime。
 
 ## 仓库与分发结构
 
@@ -25,6 +28,10 @@ openspec-workflow/
 │       ├── reference/
 │       └── templates/
 ├── agents/
+├── scripts/
+│   └── validate_workflow_contracts.py
+├── tests/
+│   └── test_workflow_contracts.py
 └── openspec/
     ├── system/
     ├── specs/
@@ -33,9 +40,11 @@ openspec-workflow/
 
 - `.claude-plugin/plugin.json`：插件身份、版本、描述和作者元数据。
 - `skills/change/SKILL.md`：唯一主要用户入口 `openspec-workflow:change`。
-- `skills/change/reference/`：State Gates、artifact model、fix path、delegation、diagram、archive、bootstrap 等规则。
-- `skills/change/templates/`：change、judge、delegation 与 system 资产的可重复模板。
-- `agents/`：Apply Readiness、Verification、Archive、high-risk Task Checkoff 的只读 Judge。
+- `skills/change/reference/`：State Gates、artifact model、workflow composition、fix path、delegation、diagram、archive、bootstrap 等规则。
+- `skills/change/templates/`：change、composition result、judge、delegation 与 system 资产的可重复模板。
+- `agents/`：Apply Readiness、Review Critic、Implementation Review、Task Checkoff、Verification、Archive 的只读执行器。
+- `scripts/validate_workflow_contracts.py`：机械验证角色权限、Review Transaction、manifest/state binding、composition 和 closure contract。
+- `tests/test_workflow_contracts.py`：对 scope 扩张、竞态、自验收、nested workflow、state conflict 和 archive lifecycle 提供回归压力测试。
 - `openspec/`：维护本插件产品自身的稳定系统事实、行为规范和历史 change，不是第二个插件运行时。
 
 ## 总体架构
@@ -64,7 +73,7 @@ flowchart TB
     Skill --> OpenSpec[采用方 openspec/*\n唯一权威产物层]
     Skill --> Superpowers[Superpowers\n阶段内执行纪律]
     Skill --> Worker[可选 Worker\n受限 APPLY 执行]
-    Judges --> Verdict[PASS / FAIL / BLOCKED]
+    Judges --> Verdict[PASS / FAIL / BLOCKED / STALE]
     Verdict --> Skill
     Worker --> Skill
 ```
@@ -96,39 +105,75 @@ SKILL 保持规则摘要和索引，不复制全部低频细节。
 
 references 是可复用的 workflow law：
 
-- `state-gates.md`：角色、Judge level、九个通用 gate；
-- `artifact-model.md`：system/spec/change/evidence 的权威落点；
+- `state-gates.md`：角色 authority、frozen Review Transaction、finding disposition、九个通用 gate 与 recovery；
+- `artifact-model.md`：system/spec/change/evidence 的权威落点、structured result、canonical manifest、`workflow-record` 与 lifecycle schema；
+- `workflow-composition.md`：OpenSpec outer authority、Superpowers/domain inner execution、consume-not-rerun 与 failed-result routing；
 - `bootstrap.md`：系统基线和依赖准备；
-- `delegation.md`：Host/Worker 受控委派协议；
+- `delegation.md`：Outer Owner/Bridge/Worker 受控委派与完整 result envelope；
 - `diagram-rules.md`：Diagram Decision 与 Mermaid 权威图源；
 - `fix-path.md`：独立修复的隔离、调试、验证和元信息；
-- `archive-consolidation.md`：归档前的权威结论吸收与重复资产检查。
+- `archive-consolidation.md`：归档前的权威结论吸收、机械 closure 与语义升级边界。
 
 ### `templates/*`
 
 模板只定义可重复的 artifact 形态，不是具体仓库实例：
 
 - `change/`：`design.md`、acceptance matrix、apply readiness；
-- `judge/`：Judge 输入和 verdict 结构；
-- `delegation/`：task handoff 与 worker result；
-- `system/`：新旧仓库接入时的最小 system baseline。
+- `composition/`：通用 Phase/Task Result envelope；
+- `judge/`：Apply Readiness、Task Checkoff、Implementation Review、Verification、Archive 输入与 verdict 结构；
+- `delegation/`：outcome task handoff 与完整 worker result；
+- `system/`：新旧仓库接入时的目标系统 baseline，不硬编码插件治理拓扑。
 
 ### `agents/*`
 
-Judge agents 是 L2/L3 critical gate 的稳定执行器。默认只允许 `Read`、`Grep`、`Glob`；不得使用 `Edit`、`Write`、`NotebookEdit`，不得更新 `tasks.md`、`.status.json`、archive 状态或 gate verdict artifact。
+只读 agents 分为候选发现和裁决两类：
 
-Gate authority 仍在 references，agent 只执行裁决。
+- `openspec-review-critic`：对冻结 snapshot 产生候选 findings，不做 disposition/verdict；
+- Apply Readiness、Task Checkoff、Implementation Review、Verification、Archive Judge：按各自 Gate contract 裁决，其中 Archive Judge 只在机械 closure PASS 后的语义歧义中调用。
 
-## OpenSpec 与 Superpowers 分工
+所有 agent 默认只允许 `Read`、`Grep`、`Glob`；不得使用 `Edit`、`Write`、`NotebookEdit`，不得更新 `tasks.md`、`.status.json`、archive 状态或 gate verdict artifact。Gate authority 仍在 references，agent 只执行候选发现或裁决。
 
-| 组件 | 负责 | 不负责 |
+## OpenSpec、Superpowers 与治理角色分工
+
+| 组件 / 角色 | 负责 | 不负责 |
 |---|---|---|
-| OpenSpec | system/spec/change 正式资产、稳定契约、历史证据 | 阶段内具体工作方法 |
-| Superpowers | brainstorming、planning、debugging、review、verification 等阶段纪律 | 维护并行正式 artifact authority |
-| `openspec-workflow:change` | 路径分类、上下文装配、阶段编排、gate 调度、状态回执 | 取代 OpenSpec 或把所有规则硬编码进单文件 |
-| Judge | 按证据返回 `PASS / FAIL / BLOCKED` | 生产 artifact、实现代码、写状态 |
-| Committer / Host | Judge PASS 后做最小状态写入并保持流程闭环 | 超出 verdict 扩大范围 |
-| Worker | 按 handoff 执行受限 APPLY 任务并返回证据 | 决定任务完成、修改 workflow 状态或替代 Judge |
+| OpenSpec | system/spec/change 正式资产、稳定契约、lifecycle/scope/acceptance | 阶段内具体工作方法 |
+| Superpowers / inner workflow | brainstorming、planning、TDD、debugging、review、verification、domain loop | outer task/Gate/state 或并行正式 artifact authority |
+| Outer Owner / Host | 用户决策、outcome contract、scope authority 和 workflow orchestration | 改写独立 Judge verdict |
+| Producer / Worker | 实现、测试、result/evidence；Worker 只做 delegated outcome | 自验收、checkbox、outer verdict 或 scope 修改 |
+| Critic | 冻结 revision 上的候选 finding 和 provenance | artifact/state 修改、scope expansion、Gate verdict |
+| Bridge | canonical input、snapshot/round freeze、terminal collection、exact duplicate marking、routing | semantic merge、acceptance 定义或 blocker 判断 |
+| Judge / Adjudicator | semantic merge、finding disposition、remediation set、一个 Gate verdict | 阶段执行、修复或状态写入 |
+| Committer | 原样登记 verdict，最小更新 checkbox/lifecycle/reference | 重新解释 verdict、扩大 scope 或补做 Producer 工作 |
+
+## Review Transaction 与 manifest binding
+
+```mermaid
+sequenceDiagram
+    participant O as Outer Owner
+    participant P as Producer
+    participant B as Bridge
+    participant C as Critics
+    participant J as Judge
+    participant M as Committer
+
+    O->>P: authorized scope + acceptance
+    P->>B: artifacts/result/evidence
+    B->>B: canonical manifest + frozen revision R
+    B->>C: same snapshot R
+    C-->>B: terminal findings + provenance
+    B->>J: complete round + current acceptance
+    J-->>B: disposition + remediation + verdict
+    B->>B: freshness recheck
+    B->>M: unchanged payload + revision R
+    M->>M: workflow-record + minimal state write
+```
+
+- Critic terminal status统一为 `completed | failed | timed_out | excluded | blocked_input`。
+- Finding disposition统一为 `CONTRACT_VIOLATION | INTERNAL_INCONSISTENCY | NON_BLOCKING_IMPROVEMENT | SCOPE_CHANGE | INVALID_DUPLICATE_STALE`。
+- Gate output 不依赖自身；需要共享 human evidence/verdict 时，Bridge 先写 immutable machine input bundle。
+- manifest 以 repository-relative dependency、kind 和 content SHA-256 计算 canonical digest；path/symlink escape 被拒绝。
+- status reference 必须匹配 change-local manifest 和 artifact 内唯一同名 `workflow-record`。
 
 ## State Gate 状态流
 
@@ -149,19 +194,23 @@ stateDiagram-v2
     Propose --> ApplyReadiness: proposal / design / plan / tasks / delta 齐备
     ApplyReadiness --> Apply: PASS
     ApplyReadiness --> Propose: FAIL / BLOCKED
+    ApplyReadiness --> ApplyReadiness: STALE / refresh manifest
 
     Apply --> TaskCheckoff
-    TaskCheckoff --> Apply: 未满足任务证据
-    TaskCheckoff --> ImplementationReview: 全部计划任务通过
+    TaskCheckoff --> Apply: FAIL / BLOCKED
+    TaskCheckoff --> TaskCheckoff: STALE / refresh result
+    TaskCheckoff --> ImplementationReview: PASS
     ImplementationReview --> Apply: FAIL / BLOCKED
+    ImplementationReview --> ImplementationReview: STALE / focused refresh
     ImplementationReview --> VerificationGate: PASS
-    VerificationGate --> Apply: 实现问题
-    VerificationGate --> SystemContext: 契约 / 设计问题
+    VerificationGate --> Apply: implementation FAIL
+    VerificationGate --> SystemContext: contract/design FAIL
+    VerificationGate --> VerificationGate: STALE / refresh evidence
     VerificationGate --> SyncGate: PASS
     SyncGate --> ArchiveGate: PASS
-    SyncGate --> SyncGate: FAIL / BLOCKED
+    SyncGate --> SyncGate: FAIL / BLOCKED / STALE
     ArchiveGate --> Done: PASS
-    ArchiveGate --> ArchiveGate: FAIL / BLOCKED
+    ArchiveGate --> ArchiveGate: FAIL / BLOCKED / STALE
     Done --> [*]
 ```
 
@@ -187,7 +236,7 @@ sequenceDiagram
     SP-->>Host: 方法与质量约束
     Host->>OS: 产出或更新权威 change artifacts
     Host->>Judge: 提交 gate 输入和证据
-    Judge-->>Host: PASS / FAIL / BLOCKED
+    Judge-->>Host: PASS / FAIL / BLOCKED / STALE
     alt Direct Apply Mode
         Host->>Host: 按 plan/tasks 实施并收集证据
     else Delegated Apply Mode
@@ -195,11 +244,11 @@ sequenceDiagram
         Worker-->>Host: diff/result/evidence
         Host->>Host: 复核范围与证据
         Host->>Judge: high-risk / delegated Task Checkoff
-        Judge-->>Host: PASS / FAIL / BLOCKED
+        Judge-->>Host: PASS / FAIL / BLOCKED / STALE
     end
     Host->>OS: PASS 后最小状态写入
     Host->>Judge: Review / Verification / Archive 裁决
-    Judge-->>Host: PASS / FAIL / BLOCKED
+    Judge-->>Host: PASS / FAIL / BLOCKED / STALE
     Host->>OS: SYNC 稳定结论并归档
 ```
 
@@ -210,14 +259,18 @@ sequenceDiagram
 ## 核心技术约束
 
 - normal / large tracked change 必须建立 system context 并包含 `design.md`。
-- Apply Readiness 未 PASS，不得进入 APPLY。
-- APPLY 完成后、最终 VERIFY 前必须经过 Implementation Review。
-- normal / large 的 Apply Readiness、Verification、Archive 默认使用独立 Judge；large/high-risk 使用更强 multi-lens 判断。
-- delegated task 和 high-risk task 在勾选前必须有充分证据，必要时使用独立 Task Checkoff Judge。
-- Judge 只读；Producer 不得单独通过高风险 gate；Committer 只做最小状态写入。
+- Apply Readiness 未对当前 canonical manifest PASS，不得进入 APPLY。
+- 多 Critic review 必须冻结 revision、acceptance 和 Critic set；完整 terminal round 到齐前禁止边审边改。
+- Critic 不决定 scope 或 verdict；Judge 独占 semantic merge/disposition/remediation，Committer 只原样登记并做最小状态写入。
+- Reviewer 提出的新能力或新风险模型必须 disposition 为 non-blocking 或 `SCOPE_CHANGE`，未经 scope authority 不得进入当前 contract。
+- Producer/Worker 不得给自己的 task 打勾；worker result 必须经过独立或机械 outcome acceptance。
+- inner workflow 不拥有 outer task/Gate/state；current result/evidence 由 Gate consume-not-rerun。
+- Gate verdict `PASS / FAIL / BLOCKED / STALE` 与 lifecycle `active / blocked / paused / failed / completed` 分离。
+- normal / large 的 Apply Readiness、Verification 默认使用独立 Judge；Archive 先执行机械 closure，只在真实语义歧义时升级 Archive Judge。
 - 正式图默认使用 Mermaid；复杂 normal / large design 至少包含结构图和流程/状态/时序图，或记录充分的简化理由。
+- Sync、artifact consolidation、archive structure 和 stable-reference 检查优先机械验证。
 - 依赖、全局目录或外部副作用变更必须先说明并获得授权。
-- hooks、MCP、外部 bug 系统和具体 worker adapter 当前不属于实现边界。
+- hooks、MCP、外部 bug 系统、具体 worker adapter 和持久化 workflow runtime 当前不属于实现边界。
 
 ## 发布与维护边界
 

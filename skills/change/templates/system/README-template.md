@@ -1,78 +1,131 @@
-# OpenSpec System Assets
+# <目标系统名称> 系统资产
 
-`openspec/system/` stores long-term system assets: what the system currently is, why it is shaped this way, and how it evolves.
+> 用目标仓库和目标系统的已验证事实填写本文档。删除所有尖括号占位符、示例节点和提示语后，本文档才可作为 system baseline。
 
-## Current Positioning
+`openspec/system/` 保存目标系统当前稳定的身份、边界、总体结构和文档导航。它描述“系统现在是什么”，不描述某个 workflow plugin 自身的内部拓扑，也不替代单次 change 的 proposal、design 或 plan。
 
-- What is this system?
-- What shared context should humans and AI get from system assets?
+## 系统身份
 
-## Current Boundary
+| 项目 | 当前事实 |
+|---|---|
+| 系统名称 | `<正式名称与常用简称>` |
+| 系统类型 | `<Web 应用 / 服务 / CLI / 库 / 数据平台 / 嵌入式系统 / 其他>` |
+| 主要用户 | `<用户群体或调用方>` |
+| 业务所有者 | `<团队 / 角色>` |
+| 技术所有者 | `<团队 / 角色>` |
+| 生命周期阶段 | `<探索 / 建设 / 稳定运行 / 迁移 / 退役>` |
+| 主要运行位置 | `<环境、区域、设备或部署平台>` |
 
-system layer owns:
+用 1—3 段说明系统的核心身份、服务对象，以及它在更大业务或技术生态中的位置。
 
-- system entry and navigation
-- overall business design
-- overall technical design
-- evolution summary
-- team collaboration conventions
+## 目的
 
-system layer does not own:
+- 系统解决的主要问题：`<问题>`
+- 提供的核心价值：`<价值>`
+- 可观察的成功结果：`<指标、SLO 或业务结果>`
+- 当前阶段重点：`<正在优化或稳定的方向>`
 
-- one change's implementation plan
-- module/domain-level detailed specs
-- code-level implementation notes
+## 范围与边界
 
-## System Map
+### 系统负责
+
+- `<系统直接拥有的能力、数据或流程>`
+- `<系统必须保证的用户可见结果>`
+
+### 系统不负责
+
+- `<明确由其他系统、团队或人工流程负责的事项>`
+- `<容易被误认为属于本系统、但实际不在边界内的事项>`
+
+### 相邻系统与边界条件
+
+| 相邻方 | 关系 | 边界 / 责任分配 |
+|---|---|---|
+| `<外部系统或团队>` | `<上游 / 下游 / 依赖 / 被依赖>` | `<谁负责什么，失败时如何分界>` |
+
+## 模块地图
+
+用目标系统真实模块替换下列示例节点；模块名称应能映射到代码、部署单元或稳定领域边界。
 
 ```mermaid
 flowchart TB
-    U[Intent / Change Request]
-    SYS[openspec/system]
-    SPEC[openspec/specs]
-    CHG[openspec/changes]
-    WF[openspec-workflow:change]
-    EXEC[Implementation / Tests / Deliverables]
+    Actor["<用户或调用方>"]
+    External["<外部系统>"]
 
-    U --> WF
-    SYS --> WF
-    SPEC --> WF
-    WF --> CHG
-    CHG --> SPEC
-    CHG --> SYS
-    CHG --> EXEC
+    subgraph TargetSystem["<目标系统边界>"]
+        Entry["<入口 / 接口层>"]
+        ModuleA["<核心模块 A>"]
+        ModuleB["<核心模块 B>"]
+        Data[("<主要数据存储>")]
+
+        Entry --> ModuleA
+        ModuleA --> ModuleB
+        ModuleB --> Data
+    end
+
+    Actor --> Entry
+    ModuleA <--> External
 ```
 
-**This diagram answers:** how system, specs, changes, workflow, and execution relate.
+**这张图回答：** `<目标系统由哪些主要模块组成，边界内外如何连接>`
 
-**This diagram does not expand:** phase-level commands or code implementation details.
+**这张图不展开：** `<代码级调用、详细时序或单次变更方案>`
 
-## Reading Path
+### 模块索引
 
-1. `README.md`
-2. `team-conventions.md`
-3. `business-design.md`
-4. `technical-design.md`
-5. `evolution.md`
+| 模块 / 子系统 | 职责 | 主要接口 | 实现位置 / 运行单元 | 详细设计 |
+|---|---|---|---|---|
+| `<名称>` | `<单一主要职责>` | `<API / event / CLI / UI>` | `<path / service / package>` | `<OpenSpec path>` |
 
-## Asset Index
+## 权威来源
 
-- `team-conventions.md`
-- `business-design.md`
-- `technical-design.md`
-- `evolution.md`
-- `../specs/README.md`
+OpenSpec 是设计、规范、变更与验证结论的唯一正式产物层。源码、配置、运行数据和外部合同可作为事实来源或实现证据，但需要形成长期正式结论时，必须同步到相应 OpenSpec 资产。
 
-## Diagram Requirements
+| 主题 | 权威来源 | 用途 |
+|---|---|---|
+| 稳定系统事实与架构边界 | `openspec/system/*` | 描述目标系统当前状态 |
+| 稳定需求与行为契约 | `openspec/specs/<domain>/spec.md` | 定义模块 / 领域 normative requirements |
+| 单次变更范围、设计与证据 | `openspec/changes/<change>/` | 记录 change contract、实施和裁决 |
+| 实现事实 | `<source paths>` | 证明当前代码如何实现规范 |
+| 部署与运行配置 | `<deployment/config paths>` | 证明当前运行形态与环境约束 |
+| 外部接口合同 | `<contract/schema/source>` | 约束与相邻系统的集成边界 |
 
-- `README.md`: one system map
-- `business-design.md`: one main business flow
-- `technical-design.md`: one technical structure diagram and one technical flow diagram
-- `evolution.md`: one evolution path diagram
-- `team-conventions.md`: text by default; add diagram if collaboration flow is complex
+若来源冲突，记录冲突并通过 tracked change 解决；不要静默选择一份，也不要在 OpenSpec 外建立并行正式设计文档。
 
-All formal diagrams default to Mermaid source.
+## 文档索引
 
-## Maintenance Rule
+| 文档 | 回答的问题 |
+|---|---|
+| `README.md` | 系统是谁、边界在哪里、从哪里继续阅读 |
+| `business-design.md` | 为什么存在、服务谁、业务如何运转 |
+| `technical-design.md` | 如何运行、由什么组成、如何交互和保障 |
+| `evolution.md` | 为什么变成现在这样、如何迁移与继续演进 |
+| `team-conventions.md` | 团队如何协作和维护正式资产 |
+| `../specs/<domain>/spec.md` | 各领域当前必须满足哪些稳定要求 |
 
-If a change affects module boundaries, main flows, critical sequences, collaboration conventions, or evolution stage, evaluate `openspec/system/` updates during SYNC.
+## 图表索引
+
+| 图表 | 位置 | 权威问题 | 更新触发 |
+|---|---|---|---|
+| 系统模块地图 | 本文“模块地图” | `<总体边界与模块关系>` | `<边界、模块或主要依赖变化>` |
+| 主业务流程 | `business-design.md` | `<端到端业务结果如何产生>` | `<参与者、能力或流程变化>` |
+| 技术上下文 / 控制流 | `technical-design.md` | `<运行单元与关键交互>` | `<部署、接口或控制流变化>` |
+| 演进路径 | `evolution.md` | `<历史阶段与迁移方向>` | `<重大决策或迁移完成>` |
+
+正式图默认以 Mermaid 源码为权威；渲染图片只是展示副本。
+
+## 推荐阅读顺序
+
+1. 本文：建立身份、边界和权威来源。
+2. `business-design.md`：理解业务目标、能力与不变量。
+3. `technical-design.md`：理解运行结构、接口与质量属性。
+4. `team-conventions.md`：理解工程协作规则。
+5. `evolution.md`：理解历史决策和迁移上下文。
+6. 相关 `openspec/specs/*` 与 active change：进入具体领域或变更。
+
+## 维护规则
+
+- 只记录目标系统当前稳定且可验证的事实；未知项明确标记并链接到负责收敛它的 change。
+- 当 change 改变系统身份、范围、模块边界、主要依赖、权威来源或图表所表达的关系时，SYNC 必须评估并更新本文档。
+- 被新事实取代的内容应更新或移入 `evolution.md` 的历史记录，不保留互相冲突的“当前状态”。
+- 本文不展开单次 change 的实现计划，也不把工程 workflow 职责写成目标系统模块。

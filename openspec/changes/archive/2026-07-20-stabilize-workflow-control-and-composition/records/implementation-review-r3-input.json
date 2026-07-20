@@ -1,0 +1,30 @@
+{
+  "completed_remediation": [
+    "README/SKILL/bootstrap receipts now separate Gate invoked and four-value Gate verdict",
+    "APPLY result manifest refreshed",
+    "Task Checkoff refreshed PASS",
+    "Apply Readiness canonical manifest PASS"
+  ],
+  "critic_round_fields": "N/A",
+  "evidence_refs": [
+    "records/apply-result.manifest.json",
+    "records/task-checkoff-verdict.manifest.json",
+    "records/apply-readiness-verdict.manifest.json",
+    "implementation.md",
+    "apply-readiness.md"
+  ],
+  "forbidden": [
+    "new broad review",
+    "scope expansion",
+    "stable spec/system SYNC work"
+  ],
+  "gate": "implementation-review",
+  "prior_revision": "sha256:6c57dcfcdf0cead73bfae5c70194cbd28bd86151f08bef5a5ae77c77070d7464",
+  "remaining_remediation": [
+    "migrate active status references/records",
+    "remove N/A from Gate-verdict receipt fields"
+  ],
+  "review_mode": "independent",
+  "round_id": "implementation-review-r3-focused",
+  "scope_authority": "user; no scope change requested or delegated"
+}

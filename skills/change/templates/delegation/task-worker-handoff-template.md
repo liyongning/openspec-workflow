@@ -1,62 +1,79 @@
-# Task Worker Handoff
+# Outcome Task Worker Handoff
 
-## Task
+## Task contract
 
 - Change: `<change-name>`
-- Task ID: `<task-id>`
-- Task title: `<task-title>`
+- Task key / text: `<stable reference>`
+- Outcome: `<independently acceptable result>`
+- Input revision: `sha256:<digest>`
+- Originating handoff revision: `sha256:<digest>`
+- Outer acceptance references: `<delta scenarios / task acceptance>`
 - Provider: Claude Code subagent | Codex | CLI agent | CI worker | MCP worker | local script | manual
 
-## Goal
-
-<one bounded task goal>
+The originating handoff revision binds this exact task input, scope and evidence contract. Do not silently replace it with a later handoff.
 
 ## Context
 
-Read these first:
+Read only what is needed:
 
-- `<path>`
+- `<repo-relative exact path>`
 
-## Allowed files
+## Allowed paths — exact and exhaustive
 
-Worker may modify only:
+- `<repo-relative exact path>`
 
-- `<path>`
+Do not use directory shorthand or globs as implicit permission. Any path not listed exactly is forbidden.
 
-## Forbidden files
-
-Worker must not modify:
+## Forbidden paths — exact
 
 - `openspec/changes/<change>/proposal.md`
 - `openspec/changes/<change>/design.md`
 - `openspec/changes/<change>/plan.md`
 - `openspec/changes/<change>/tasks.md`
 - `openspec/changes/<change>/.status.json`
-- `openspec/system/*`
-- any file not listed in Allowed files
+- `<each exact path under openspec/changes/<change>/specs/ that is forbidden>`
+- `<each exact path under openspec/system/ that is forbidden>`
+- any path not listed in Allowed paths
 
-## Constraints
+## Constraints and permissions
 
-- Keep change minimal.
-- Follow existing code/style patterns.
-- Do not update task status.
-- Do not write gate verdicts.
-- Stop and report if scope is unclear or forbidden file is needed.
+- Keep one owner for outer outcome.
+- Internal plan/generate/review/repair/verify stays inside worker workflow.
+- Do not write task status or Gate verdict.
+- Do not accept scope/non-goal/normative acceptance changes.
+- External effects allowed: `<none or explicit>`
+- Stop and return blocked if a forbidden path or scope change is required.
 
-## Verification
-
-Run or prepare evidence for:
+## Verification / evidence
 
 ```bash
 <command>
 ```
 
+Required evidence:
+
+- `<evidence>`
+
+## Budget / stop conditions
+
+- Timeout/budget: `<value or session policy>`
+- Stop when: `<condition>`
+- Do not repeat an action without new revision/evidence/hypothesis/method.
+
 ## Output contract
 
-Return:
+Return the originating handoff revision plus every canonical field from `templates/composition/phase-task-result-template.md`:
 
-- files changed
-- summary
-- tests run and result
-- deviations from handoff
-- risks / follow-ups
+- `status`
+- `input_revision`
+- `result_revision`
+- exhaustive `files_changed`
+- `outputs`
+- `evidence_refs`
+- `handoff_deviations`
+- `findings_or_blockers`
+- `remaining_unknowns`
+- `scope_change_request`
+- `safe_resume_point`
+
+`result_revision` hashes the canonical payload excluding `result_revision`, serialized as sorted-key compact UTF-8 JSON. `files_changed` must be exhaustive, including `[]` when no file changed.

@@ -32,13 +32,16 @@
 - 不改变行为契约的 pure debug 可走轻量 fix path；一旦改变 spec/system 行为，升级为 tracked change。
 - 用户明确要求基线修复、SYNC 或其他非新 change 操作时，不得机械创建新的 change。
 
-## Producer / Judge / Committer 约定
+## Outer Owner、Producer、Critic、Bridge、Judge 与 Committer 约定
 
-- Producer 负责 proposal、design、plan、实现、测试和证据。
-- Judge 按 gate 标准返回 `PASS`、`FAIL` 或 `BLOCKED`。
-- Committer / Host 只在 Judge PASS 后做最小状态写入。
-- 高风险 Producer 不得作为允许自身产出推进的唯一 Judge。
-- L2/L3 critical gate 优先使用 plugin-local Judge agent。
+- 用户是 scope、non-goals 和 normative acceptance 变化的默认 authority；Outer Owner/Host 负责取得并保存用户决定。
+- Producer 负责 proposal、design、plan、实现、测试和证据，但不得作为自己关键结果的唯一 Acceptance Authority。
+- Worker 只完成有边界的 delegated outcome 并返回 structured result/evidence，不写 outer checkbox、Gate verdict 或 lifecycle state。
+- Critic 只针对冻结 revision 提出候选 finding，不修改 artifact、scope 或状态，也不单独决定 verdict。
+- Bridge 只序列化授权输入、冻结 snapshot、收集完整 terminal round、保留 provenance、标记精确重复并路由结果。
+- Judge 独占 findings 的语义归并、disposition、remediation set 和 `PASS / FAIL / BLOCKED / STALE` verdict。
+- Committer 只原样登记完整 verdict 并做最小 task/lifecycle/reference 写入，不重新解释裁决。
+- L2/L3 critical gate 优先使用 plugin-local Judge agent；机械 closure 可使用确定性 Mechanical Judge。
 
 ## Judge 只读约定
 
@@ -48,6 +51,15 @@
 - 如未来某 Judge 获准使用 `Bash`，prompt 必须明确限定只读命令并禁止任何 mutating command。
 - Judge 的职责是裁决证据，不是补写缺失 artifact 或替 Producer 修复问题。
 
+## Review Transaction 与 finding 约定
+
+- 多 Critic round 启动前冻结受审 artifact、scope/acceptance、Critic set、round ID 和 canonical manifest digest。
+- 所有 Critic 必须声明同一 revision；完整 terminal set 到齐前不得因早到 finding 修改受审 artifact。
+- Bridge 保留 provenance，只标记内容完全相同的重复项；语义归并和 blocker 判断属于 Judge。
+- Finding disposition 使用 `CONTRACT_VIOLATION`、`INTERNAL_INCONSISTENCY`、`NON_BLOCKING_IMPROVEMENT`、`SCOPE_CHANGE`、`INVALID_DUPLICATE_STALE`。
+- 新能力、新风险模型或 normative acceptance 变化属于 `SCOPE_CHANGE`，未获用户或显式 scope authority 决定时返回 `BLOCKED`，不得静默吸收。
+- 修复后默认 focused recheck；只有 scope、normative acceptance、主架构或高风险边界变化才允许新 broad review。
+
 ## 仓库权威约定
 
 - 2026-07-11 独立仓库拆分后，本仓库是 `openspec-workflow` 当前规范维护和发布权威源。
@@ -55,14 +67,27 @@
 - 不对历史副本做反向同步，也不把历史包路径写成当前稳定包路径。
 - 复制进本仓库的 archived change 保持历史证据属性；当前行为以 stable spec/system 为准。
 
-## Artifact 与任务约定
+## Artifact、任务与组合约定
 
 - normal / large tracked change 必须包含 `design.md`。
-- `design.md` 必须记录 Diagram Decision、Acceptance Strategy 和 System/Spec Sync Impact。
-- task 只有在范围、实现和验证证据完整后才能勾选。
-- Delegated Apply 的 worker result 不是完成证明；Host 必须复核 diff、文件边界和验证结果。
-- archive 前必须完成 verification、SYNC 决策和 artifact consolidation。
+- `design.md` 必须记录 Diagram Decision、Acceptance Strategy 和 System/Spec Sync Impact，但不得充当开放式 finding 工作区。
+- delta spec requirements/scenarios 是 normative acceptance authority；Reviewer 建议必须先 disposition，不能自动修改 proposal/design/spec/tasks。
+- `tasks.md` 保持 outcome-oriented checklist；task contract 与 checkbox/evidence 状态分 revision。
+- Producer/Worker 不得给自己的 task 打勾；不同 Committer 或确定性机制只能在独立 acceptance PASS 后写 task status。
+- Delegated Apply 的 worker result 不是完成证明；Host 必须复核范围、完整 changed-file list、偏差和验证结果。
+- Superpowers、Production UI Loop 或其他 inner workflow 的内部步骤不升级为 outer task/Gate；只返回一个 structured result/evidence package。
+- OpenSpec Gate 优先 consume-not-rerun；result 当前且充分时，不重复同类 brainstorming、planning、broad review 或完整 verification。
+- archive 前必须完成 verification、SYNC 决策、artifact consolidation 和 archive-structure evidence。
 - 不把迁移期一次性要求、旧包路径或某个源项目的产品事实写入稳定通用 spec。
+
+## State、manifest 与恢复约定
+
+- Gate verdict 只使用 `PASS / FAIL / BLOCKED / STALE`；lifecycle 只使用 `active / blocked / paused / failed / completed`，两类词汇不得混用。
+- 每个 Gate 声明自己的 dependency manifest；只有 manifest 中依赖变化才使该 verdict stale。
+- manifest 使用 repository-relative path、依赖 kind、内容 SHA-256、排序后的 compact JSON 和 canonical digest；path/symlink 不得逃逸仓库。
+- artifact 中 machine-readable `workflow-record` 必须与 `.status.json` value/revision/manifest reference 一致。
+- `BLOCKED` 只用于用户决定、权限或外部事实；当前契约/证据缺口使用 `FAIL`；revision 变化使用 `STALE`；进程中断按 safe resume point 映射 `paused` 或 `failed`。
+- 无新 revision、evidence、hypothesis 或 method 时不得重复同一动作；预算是可配置熔断，不替代语义收敛。
 
 ## 图示约定
 

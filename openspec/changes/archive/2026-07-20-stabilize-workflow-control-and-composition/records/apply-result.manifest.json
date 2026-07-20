@@ -1,0 +1,183 @@
+{
+  "digest": "sha256:7050096ecc914c3add6191699c47f8d6382909fa920de56630ba0faef7c3b222",
+  "entries": [
+    {
+      "kind": "file",
+      "path": ".github/workflows/validate.yml",
+      "sha256": "sha256:6d33fb6f7a631c9e735c27adcbe4cd8ef8a4800aa77b731d0f04e3336ea35d1c"
+    },
+    {
+      "kind": "file",
+      "path": "README.md",
+      "sha256": "sha256:2e1fa4d406d3b75b780f36d5baacc4c858bd10296d285293f2e5681ce3b16e7b"
+    },
+    {
+      "kind": "file",
+      "path": "agents/openspec-apply-readiness-judge.md",
+      "sha256": "sha256:1640a63b15cb06e8d47436be7fb4d13ab7c685ad5613cbdb277c38955768ea29"
+    },
+    {
+      "kind": "file",
+      "path": "agents/openspec-archive-judge.md",
+      "sha256": "sha256:8ea86b9326ee36539ac35a3ad29f6af84644e15657133e97abf0fa5db2d3e65f"
+    },
+    {
+      "kind": "file",
+      "path": "agents/openspec-implementation-review-judge.md",
+      "sha256": "sha256:93d4e22a2e1b7c36c2dafacd936c83b9b156bb7562d82430d5ac12568d7d8f45"
+    },
+    {
+      "kind": "file",
+      "path": "agents/openspec-review-critic.md",
+      "sha256": "sha256:4a5d6b32c063181a275471aa30da5e6d3a4a1e0584e501e46a159b081693c570"
+    },
+    {
+      "kind": "file",
+      "path": "agents/openspec-task-checkoff-judge.md",
+      "sha256": "sha256:0f0cd931a2dc1b849bb708aed8890ddabeec9a6b1daa50429e06214d2998e5df"
+    },
+    {
+      "kind": "file",
+      "path": "agents/openspec-verification-judge.md",
+      "sha256": "sha256:cf7309704141263950003340eafccb14b33ce68bc4417db40803a23bc504eaf8"
+    },
+    {
+      "kind": "file",
+      "path": "scripts/validate_workflow_contracts.py",
+      "sha256": "sha256:889e6331e04ea0d3d30194d08d90677882da7494e6fde468fb3063ca084c5095"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/SKILL.md",
+      "sha256": "sha256:97345fa06fddd38bf0b3e89fc0f682639cf18d1a8b6f8b9e04a18fdfa4ef968d"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/reference/archive-consolidation.md",
+      "sha256": "sha256:2d8ef406959cbecc2fddb25fcab227478b41b73394a8cb92518438e9e55d8ee9"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/reference/artifact-model.md",
+      "sha256": "sha256:897e6e421ea6d7c99e35ec431fe96c48f8e153ffffb91d3c5d9e43d417820e30"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/reference/bootstrap.md",
+      "sha256": "sha256:94b12d6fb8734f623ed6a0d6040830ed3c56696b2f0aaa57bb464340545309db"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/reference/delegation.md",
+      "sha256": "sha256:4846ffb03ad4b415b6526af85b113631310c333da224c69ab104b5585474707a"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/reference/diagram-rules.md",
+      "sha256": "sha256:79976c340d3bc388c1ddfe3ab01d6b6da86f90fc72c214f681f5659b4d2d568e"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/reference/state-gates.md",
+      "sha256": "sha256:d8f14380dacd6a8fec57a4d121c60c5e5fb06bc2febf3bd8f9b9960c51531baf"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/reference/workflow-composition.md",
+      "sha256": "sha256:9b65dc6271cd615f20a33439bbabc05f8edc36d7b549d80da9af65282a73dfbe"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/change/acceptance-matrix-template.md",
+      "sha256": "sha256:6f9f74f5f3defe8646f0aa1d71ff1d9a073c27f57110fc5ccafc3c1b84afe5db"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/change/apply-readiness-template.md",
+      "sha256": "sha256:97d8609ea24a623a38ac2527ff26ff731cd8daaecc43a915c7327fdca46262e8"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/composition/phase-task-result-template.md",
+      "sha256": "sha256:fbbb6e4483be33415c48742a81742ad4d34755f013fb5018a202b5a7602df934"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/delegation/task-worker-handoff-template.md",
+      "sha256": "sha256:5190ebcd7bc6c818d02ba59900b1b08389ae177016a2e51a3676b888c823509a"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/delegation/task-worker-result-template.md",
+      "sha256": "sha256:e0373ff7b9d79d7925d6ce248c8d09b11827216f4c28f9e0b89c23016b3a530a"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/judge/apply-readiness-input-template.md",
+      "sha256": "sha256:6df6de30363ffddc11891b13b4574d779327e178527359f370527ae3c24a94d0"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/judge/archive-input-template.md",
+      "sha256": "sha256:b63e84a7fda41b436d938f29b95caa6bdbe505d94392e78be0250dd59aa603bb"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/judge/implementation-review-input-template.md",
+      "sha256": "sha256:85eed113dddb09d59dad69abfcab7dca0a01afd76fcdf2d2592426f0ac4fcabe"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/judge/task-checkoff-input-template.md",
+      "sha256": "sha256:7738a7ddacf3f50634485af653059cdf9c2de5930ba9794b6d9d5a0bc033bcc2"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/judge/verification-input-template.md",
+      "sha256": "sha256:1d6adb7634e817e16902c8065dcc603876ed5d1d9b08cbe5d0b1a1a87755e53e"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/system/README-template.md",
+      "sha256": "sha256:497f2a2a6a8ba9db4c248c22a1640923ba11aec5e6521da922e8aa4a5ec70739"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/system/business-design-template.md",
+      "sha256": "sha256:8a8512152b4dc99787f214ce46d18613488c0d48b47aa167218febba195bae69"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/system/evolution-template.md",
+      "sha256": "sha256:22bee6d7d3b828d5453fe4880a1e0c37e2739d5ee13fc15300de9e2f8bc9cf89"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/system/team-conventions-template.md",
+      "sha256": "sha256:d521bda53fca11ff8872071ec552170be50c089866cc73471987fa21e40ca292"
+    },
+    {
+      "kind": "file",
+      "path": "skills/change/templates/system/technical-design-template.md",
+      "sha256": "sha256:5f424bcdf8d85ae4bcc8bf7ced2500a565e40837a527eb41534fe2fc42d76ff2"
+    },
+    {
+      "kind": "file",
+      "path": "tests/test_workflow_contracts.py",
+      "sha256": "sha256:ba129abb1dabc7af51e14d254c75de39cb34ff60587b7c0afba4815da00cce8e"
+    },
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/apply-result.json",
+      "sha256": "sha256:4944ecc2cc6b27095da1760412d03e6a33f044616f7672fb878ffeb09e980743"
+    },
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/apply-evidence.json",
+      "sha256": "sha256:b15ce982319cf169e1a5878174da3f745e561d52dd8e358622c6ec1663c4ecc4"
+    }
+  ],
+  "kind": "result",
+  "name": "apply",
+  "schema_version": 1
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "name": "sync",
+  "kind": "verdict",
+  "entries": [
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/verification-verdict.manifest.json",
+      "kind": "file",
+      "sha256": "sha256:9a6fbf54a3ffbf87aca0eadb48d7c5a165e330725723b05267591f47475088c2"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/apply-result.manifest.json",
+      "kind": "file",
+      "sha256": "sha256:5de947d71a43018692413e5c618645a5723f4ced823952da4cdbd6ee1b06b793"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/sync-evidence.json",
+      "kind": "file",
+      "sha256": "sha256:90201d00228185c2b4d507d011dbe0ccad15cf28e2a0773afb1e962f44dcf7f8"
+    },
+    {
+      "path": "openspec/specs/openspec-workflow-governance/spec.md",
+      "kind": "file",
+      "sha256": "sha256:0d85f1397fcb7414ae0fd68d567197f8de9604c322e1e3b1614e5f118e107ad8"
+    },
+    {
+      "path": "openspec/system/README.md",
+      "kind": "file",
+      "sha256": "sha256:8dd993e8c25a2525107a531f6265b171f2b37d9d96604e046e6c83910af199c6"
+    },
+    {
+      "path": "openspec/system/business-design.md",
+      "kind": "file",
+      "sha256": "sha256:35fa4c64636e84c7d779c8282ee372652d22ba48b50694d5bfc800c87ce48163"
+    },
+    {
+      "path": "openspec/system/technical-design.md",
+      "kind": "file",
+      "sha256": "sha256:64b9f211b7e3c4c5314b8af0eba00ca6606f0a2e60e374b9a539e72da6454719"
+    },
+    {
+      "path": "openspec/system/evolution.md",
+      "kind": "file",
+      "sha256": "sha256:5974affe01801b74124bf8e21cf24301ee667fc60ba93101dafec59bd6e17cd8"
+    },
+    {
+      "path": "openspec/system/team-conventions.md",
+      "kind": "file",
+      "sha256": "sha256:7f430f9bacd336343f0cbcb775f35091b859bbc4d6ea2f6f3da1d1248eef1bae"
+    }
+  ],
+  "digest": "sha256:ab132d33d94644f7fe7a30f3b86c8ef036af95492214513b57cb95098732fec8"
+}

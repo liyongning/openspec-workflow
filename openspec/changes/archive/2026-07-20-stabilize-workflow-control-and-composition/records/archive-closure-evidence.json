@@ -1,0 +1,126 @@
+{
+  "gate": "archive",
+  "gate_type": "mechanical_closure",
+  "executed_at": "2026-07-20T05:01:52Z",
+  "verification_ref": {
+    "verdict": "PASS",
+    "revision": "sha256:d3c4fbec9a3b1775547ad71a10c1c434e105459d1b6e6a0a1e75c7bb1ea4c958",
+    "artifact": "verify.md",
+    "manifest": "records/verification-verdict.manifest.json"
+  },
+  "sync_ref": {
+    "verdict": "PASS",
+    "revision": "sha256:ab132d33d94644f7fe7a30f3b86c8ef036af95492214513b57cb95098732fec8",
+    "artifact": "sync.md",
+    "manifest": "records/sync-verdict.manifest.json"
+  },
+  "required_artifacts": [
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/.status.json",
+      "sha256": "sha256:123447c5dc6322bcd5a0d8b61a55818a9973d32e77e45d4475ef0ae5c1f60682"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/proposal.md",
+      "sha256": "sha256:b25b330c929778367901f7281e72f12ac1dea4f74bdf23614ea1c52d249faf36"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/design.md",
+      "sha256": "sha256:3f122e8d7203bf007582c6e90cb70147b8399cc8de0d474b049b96a4961acdee"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/plan.md",
+      "sha256": "sha256:6996faac296c8a6cdf0fe319551e8fb53eb08ccd588cbde3283312b4315198c7"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/tasks.md",
+      "sha256": "sha256:4a831beaf86b0a328eac54b0e36fe25a37a7b06aad49c4b779c3e7aa53ec96ce"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/apply-readiness.md",
+      "sha256": "sha256:82b4743baaedee6944b75698dddb22865dec3fcce7b4d1ef2056951504a2b13a"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/implementation.md",
+      "sha256": "sha256:80f01625e15e93ac871dd168ee2c55613970fe731db306a4b0a797c1ef682c3d"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/review.md",
+      "sha256": "sha256:5ff35a2236891713bdaed5434eb8f7e5d826c8ca33e79e0c5694288873a6f4a9"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/verify.md",
+      "sha256": "sha256:2d4060758b36552f2657a0afb961868c867627bbd63fd7a3962bbd6fa89fe91b"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/sync.md",
+      "sha256": "sha256:e5d906ad15b9f679113b067dbe6c0b2bfc528729b66b974f376b205ee8bf1b78"
+    },
+    {
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/specs/openspec-workflow-governance/spec.md",
+      "sha256": "sha256:43723fb8d283f55ff7b60adbc29c505dd112e98ac44cb05bd6144ac3adb80199"
+    }
+  ],
+  "tasks": {
+    "open": 0,
+    "result": "PASS"
+  },
+  "legacy_artifacts_checked": [
+    "docs/superpowers/specs/*",
+    "docs/superpowers/plans/*",
+    ".claude/plans/*",
+    "same-topic design/plan/review/verify outside openspec/",
+    "rendered diagrams with source outside OpenSpec"
+  ],
+  "legacy_artifacts_found": [],
+  "absorbed_into_openspec": {
+    "result": "yes",
+    "paths": [
+      "openspec/specs/openspec-workflow-governance/spec.md",
+      "openspec/system/README.md",
+      "openspec/system/business-design.md",
+      "openspec/system/technical-design.md",
+      "openspec/system/evolution.md",
+      "openspec/system/team-conventions.md"
+    ]
+  },
+  "deleted_or_retained": [],
+  "legacy_dependencies": [],
+  "diagram_source_preservation": {
+    "result": "PASS",
+    "sources": [
+      "openspec/changes/stabilize-workflow-control-and-composition/design.md",
+      "openspec/system/README.md",
+      "openspec/system/business-design.md",
+      "openspec/system/technical-design.md",
+      "openspec/system/evolution.md"
+    ]
+  },
+  "archive_structure": {
+    "result": "PASS",
+    "source": "openspec/changes/stabilize-workflow-control-and-composition",
+    "target": "openspec/changes/archive/2026-07-20-stabilize-workflow-control-and-composition",
+    "archive_parent_exists": true,
+    "target_preexisting": false,
+    "archive_command": "openspec archive stabilize-workflow-control-and-composition --skip-specs --yes",
+    "skip_specs_reason": "stable spec was already merged and verified during Sync Gate"
+  },
+  "mechanical_checks": [
+    {
+      "command": "python3 scripts/validate_workflow_contracts.py",
+      "result": "PASS"
+    },
+    {
+      "command": "openspec validate --all --strict --no-interactive",
+      "result": "PASS",
+      "items": 2
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "remaining_blockers": [],
+  "mechanical_closure_result": "PASS",
+  "semantic_ambiguity": [],
+  "semantic_escalation": "not_invoked"
+}

@@ -1,0 +1,28 @@
+{
+  "digest": "sha256:623c87c0c4db04af7b62ee634ad3b56c36b6451bd03e6789e01c2bf36565184b",
+  "entries": [
+    {
+      "kind": "task_contract",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/tasks.md",
+      "sha256": "sha256:679e6b7fd1f06730029b4bd5a8e5f1e68feea163fd72d7aab391a9991fa61d84"
+    },
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/apply-result.manifest.json",
+      "sha256": "sha256:5de947d71a43018692413e5c618645a5723f4ced823952da4cdbd6ee1b06b793"
+    },
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/apply-result.json",
+      "sha256": "sha256:4944ecc2cc6b27095da1760412d03e6a33f044616f7672fb878ffeb09e980743"
+    },
+    {
+      "kind": "file",
+      "path": "openspec/changes/stabilize-workflow-control-and-composition/records/task-checkoff-r2-input.json",
+      "sha256": "sha256:0afc39836f5e072b44a3f0b3f1f37b978e6de470a5c28d4004c2782b80c694db"
+    }
+  ],
+  "kind": "verdict",
+  "name": "task-checkoff",
+  "schema_version": 1
+}
