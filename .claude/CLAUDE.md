@@ -2,7 +2,7 @@
 
 ## Spec 工具
 
-1. 当你欲使用 superpowers 或者 openspec 时，统一走 /openspec-workflow:change
+1. 当你欲使用 superpowers 或者 openspec 时，统一走 /openspec-workflow
 2. 在不违反 openspec 规范的前提下，spec 内容尽量用中文来编写
 
 ## 仓库维护
